@@ -5,7 +5,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Emma's Smart Vocab Studio ✨</title>
-<link rel="apple-touch-icon" href="icon.png" /> 
+<link id="dynamicIcon" rel="apple-touch-icon" href="" />
+<script>
+  (function () {
+    const c = document.createElement("canvas");
+    c.width = 180; c.height = 180;
+    const ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, 180, 180);
+    g.addColorStop(0, "#6d28d9"); g.addColorStop(0.55, "#a855f7"); g.addColorStop(1, "#ec4899");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.roundRect(0, 0, 180, 180, 40); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.roundRect(42, 34, 96, 112, 12); ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath(); ctx.roundRect(42, 34, 22, 112, 8); ctx.fill();
+    ctx.strokeStyle = "#6d28d9"; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(74, 64); ctx.lineTo(122, 64); ctx.moveTo(74, 90); ctx.lineTo(122, 90); ctx.moveTo(74, 116); ctx.lineTo(106, 116); ctx.stroke();
+    const link = document.getElementById("dynamicIcon");
+    if (link) link.href = c.toDataURL("image/png");
+  })();
+</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
