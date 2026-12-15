@@ -244,6 +244,15 @@
       border-radius: 20px;
       padding: 18px;
       box-shadow: 0 6px 18px rgba(30, 27, 75, 0.05);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .card-box.flash-ok {
+      background: #dcfce7;
+      border-color: #22c55e;
+    }
+    .card-box.flash-bad {
+      background: #fee2e2;
+      border-color: #ef4444;
     }
     .card-top {
       display: flex;
@@ -273,7 +282,7 @@
       min-height: 170px;
       border-radius: 16px;
       background: #faf5ff;
-      border: 1.5px dashed #d8b4fe;
+      border: 2px solid #d8b4fe;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -281,9 +290,27 @@
       text-align: center;
       padding: 18px;
       cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.12s ease;
+    }
+    .flash-face:active {
+      transform: scale(0.99);
+    }
+    .flash-face.is-back {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+    .flash-face.state-ok {
+      background: #bbf7d0;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    .flash-face.state-bad {
+      background: #fecaca;
+      border-color: #dc2626;
+      color: #7f1d1d;
     }
     .flash-word { font-size: 1.9rem; font-weight: 900; margin-bottom: 6px; }
-    .flash-hint { color: var(--muted); font-size: 0.88rem; }
+    .flash-hint { color: var(--muted); font-size: 0.88rem; font-weight: 700; }
 
     .opt-grid {
       display: grid;
@@ -300,9 +327,31 @@
       font-weight: 800;
       text-align: left;
       cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
     .opt-btn.ok { background: #dcfce7; border-color: #22c55e; color: #14532d; }
     .opt-btn.bad { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+
+    .feedback-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .feedback-banner.show.ok {
+      display: block;
+      background: #dcfce7;
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+    }
+    .feedback-banner.show.bad {
+      display: block;
+      background: #fee2e2;
+      border: 1.5px solid #ef4444;
+      color: #7f1d1d;
+    }
 
     .list-grid {
       display: grid;
@@ -474,7 +523,7 @@
   </div>
 
   <script>
-    const KEY = "emma_vocab_github_v1";
+    const KEY = "emma_vocab_github_v2";
     const INIT_DATA = {
       activeDeckId: "d1",
       decks: [
@@ -482,7 +531,7 @@
           id: "d1",
           name: "sjdbdn",
           words: [
-            { id: "w1", en: "horizon", ko: "수평선, 지평선", ex: "The sun sank below the horizon." }
+            { id: "w1", en: "horizon", ko: "수평선, 지평선", ex: "The sun sank below the horizon.", mark: "" }
           ]
         }
       ],
@@ -496,6 +545,7 @@
     let dir = "en2ko";
     let cardIdx = 0;
     let flipped = false;
+    let lastFeedback = null; // { type: 'ok' | 'bad', text: string }
 
     function loadDb() {
       try {
@@ -526,6 +576,18 @@
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-US";
       window.speechSynthesis.speak(u);
+    }
+
+    function flashBoxEffect(type) {
+      const box = document.getElementById("activeCardBox");
+      if (!box) return;
+      box.classList.remove("flash-ok", "flash-bad");
+      void box.offsetWidth;
+      box.classList.add(type === "ok" ? "flash-ok" : "flash-bad");
+      setTimeout(() => {
+        const currentBox = document.getElementById("activeCardBox");
+        if (currentBox) currentBox.classList.remove("flash-ok", "flash-bad");
+      }, 750);
     }
 
     function renderHeader() {
@@ -561,13 +623,13 @@
       const words = curDeck().words;
 
       if (!words.length) {
-        area.innerHTML = `<div class="card-box"><p style="color:var(--muted);">단어가 없습니다. <strong>+ 단어 추가</strong>로 단어를 넣어주세요.</p></div>`;
+        area.innerHTML = `<div class="card-box" id="activeCardBox"><p style="color:var(--muted);">단어가 없습니다. <strong>+ 단어 추가</strong>로 단어를 넣어주세요.</p></div>`;
         return;
       }
 
       if (mode === "list") {
         area.innerHTML = `
-          <div class="card-box">
+          <div class="card-box" id="activeCardBox">
             <h3 style="margin-bottom:10px;">${esc(curDeck().name)} (${words.length}개)</h3>
             <div class="list-grid">
               ${words.map(w => `
@@ -589,20 +651,24 @@
       if (mode === "flashcard") {
         const w = words[cardIdx % words.length];
         const pair = getPromptPair(w);
+        const markClass = w.mark === "ok" ? "state-ok" : (w.mark === "bad" ? "state-bad" : (flipped ? "is-back" : ""));
         area.innerHTML = `
-          <div class="card-box">
+          <div class="card-box" id="activeCardBox">
             <div class="card-top">
               <span class="idx-badge">#${(cardIdx % words.length) + 1}</span>
               <button class="listen-btn" onclick="speak(${js(w.en)})">🔊 듣기</button>
             </div>
-            <div class="flash-face" onclick="flipped = !flipped; renderView();">
+            <div id="flashFaceEl" class="flash-face ${markClass}" onclick="onFlashClick()">
               <div class="flash-word">${esc(flipped ? pair.back : pair.front)}</div>
-              <div class="flash-hint">${flipped ? esc(w.ex || pair.front) : "눌러서 정답 보기"}</div>
+              <div class="flash-hint">${flipped ? esc(w.ex || ("정답: " + pair.front)) : "눌러서 뒤집고 색상 확인하기"}</div>
+            </div>
+            <div id="fbBanner" class="feedback-banner ${lastFeedback ? "show " + lastFeedback.type : ""}">
+              ${lastFeedback ? esc(lastFeedback.text) : ""}
             </div>
             <div style="display:flex; gap:8px; justify-content:center; margin-top:14px;">
               <button class="btn-sec" onclick="prevCard()">이전</button>
-              <button class="btn-primary" style="background:#16a34a;" onclick="markScore('O')">O 맞음</button>
-              <button class="btn-primary" style="background:#ef4444;" onclick="markScore('X')">X 틀림</button>
+              <button class="btn-primary" style="background:#16a34a;" onclick="markScore('O', ${js(w.id)})">O 맞음</button>
+              <button class="btn-primary" style="background:#ef4444;" onclick="markScore('X', ${js(w.id)})">X 틀림</button>
               <button class="btn-sec" onclick="nextCard()">다음</button>
             </div>
           </div>
@@ -616,7 +682,7 @@
         const others = words.filter(x => x.id !== target.id);
         const choices = shuffle([target, ...shuffle(others).slice(0, 3)]);
         area.innerHTML = `
-          <div class="card-box">
+          <div class="card-box" id="activeCardBox">
             <div class="card-top">
               <span class="idx-badge">4지선다</span>
               <button class="listen-btn" onclick="speak(${js(target.en)})">🔊 듣기</button>
@@ -625,8 +691,11 @@
             <div class="opt-grid">
               ${choices.map(c => {
                 const label = dir === "ko2en" ? c.en : c.ko;
-                return `<button class="opt-btn" onclick="pickMcq(this, ${c.id === target.id})">${esc(label)}</button>`;
+                return `<button class="opt-btn" onclick="pickMcq(this, ${c.id === target.id}, ${js(pair.back)})">${esc(label)}</button>`;
               }).join("")}
+            </div>
+            <div id="fbBanner" class="feedback-banner ${lastFeedback ? "show " + lastFeedback.type : ""}">
+              ${lastFeedback ? esc(lastFeedback.text) : ""}
             </div>
           </div>
         `;
@@ -636,7 +705,7 @@
       if (mode === "spelling") {
         const target = words[Math.floor(Math.random() * words.length)];
         area.innerHTML = `
-          <div class="card-box">
+          <div class="card-box" id="activeCardBox">
             <div class="card-top">
               <span class="idx-badge">스펠링</span>
               <button class="listen-btn" onclick="speak(${js(target.en)})">🔊 듣기</button>
@@ -646,58 +715,101 @@
               <input id="spellAns" type="text" placeholder="영어 철자 입력" style="flex:1; padding:10px; border:1px solid #cbd5e1; border-radius:10px;" />
               <button class="btn-primary" onclick="checkSpell(${js(target.en)})">확인</button>
             </div>
-            <div id="spellMsg" style="margin-top:10px; font-weight:800;"></div>
+            <div id="fbBanner" class="feedback-banner ${lastFeedback ? "show " + lastFeedback.type : ""}">
+              ${lastFeedback ? esc(lastFeedback.text) : ""}
+            </div>
           </div>
         `;
       }
+    }
+
+    function onFlashClick() {
+      flipped = !flipped;
+      lastFeedback = {
+        type: flipped ? "ok" : "bad",
+        text: flipped ? "뒷면 전환 완료 (노란색 카드)" : "앞면 전환 완료 (보라색 카드)"
+      };
+      renderView();
+      flashBoxEffect(flipped ? "ok" : "bad");
     }
 
     function prevCard() {
       const len = curDeck().words.length;
       cardIdx = (cardIdx - 1 + len) % len;
       flipped = false;
+      lastFeedback = null;
       renderView();
     }
     function nextCard() {
       const len = curDeck().words.length;
       cardIdx = (cardIdx + 1) % len;
       flipped = false;
+      lastFeedback = null;
       renderView();
     }
-    function markScore(type) {
-      if (type === "O") db.scoreO += 1;
-      else db.scoreX += 1;
-      saveDb();
-      nextCard();
-    }
-    function pickMcq(btn, ok) {
-      document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
-      btn.classList.add(ok ? "ok" : "bad");
-      if (ok) db.scoreO += 1;
-      else db.scoreX += 1;
-      saveDb();
-      setTimeout(renderView, 750);
-    }
-    function checkSpell(ans) {
-      const val = (document.getElementById("spellAns").value || "").trim().toLowerCase();
-      const msg = document.getElementById("spellMsg");
-      if (val === ans.toLowerCase()) {
+    function markScore(type, wordId) {
+      const w = curDeck().words.find(item => item.id === wordId);
+      if (type === "O") {
         db.scoreO += 1;
-        msg.style.color = "#15803d";
-        msg.textContent = `정답: ${ans}`;
+        if (w) w.mark = "ok";
+        lastFeedback = { type: "ok", text: "정답 처리! 초록색으로 표시되었습니다." };
       } else {
         db.scoreX += 1;
-        msg.style.color = "#b91c1c";
-        msg.textContent = `정답은 "${ans}" 입니다.`;
+        if (w) w.mark = "bad";
+        lastFeedback = { type: "bad", text: "오답 처리! 빨간색으로 표시되었습니다." };
+      }
+      saveDb();
+      renderView();
+      flashBoxEffect(type === "O" ? "ok" : "bad");
+    }
+    function pickMcq(btn, ok, answerText) {
+      document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+      btn.classList.add(ok ? "ok" : "bad");
+      if (ok) {
+        db.scoreO += 1;
+        lastFeedback = { type: "ok", text: "정답입니다! 초록색 피드백이 적용되었습니다." };
+      } else {
+        db.scoreX += 1;
+        lastFeedback = { type: "bad", text: `틀렸습니다! 정답은 "${answerText}" 입니다.` };
       }
       saveDb();
       renderHeader();
+      const banner = document.getElementById("fbBanner");
+      if (banner) {
+        banner.className = "feedback-banner show " + (ok ? "ok" : "bad");
+        banner.textContent = lastFeedback.text;
+      }
+      flashBoxEffect(ok ? "ok" : "bad");
+      setTimeout(() => {
+        lastFeedback = null;
+        renderView();
+      }, 950);
+    }
+    function checkSpell(ans) {
+      const val = (document.getElementById("spellAns").value || "").trim().toLowerCase();
+      const ok = val === ans.toLowerCase();
+      if (ok) {
+        db.scoreO += 1;
+        lastFeedback = { type: "ok", text: `정답입니다! (${ans})` };
+      } else {
+        db.scoreX += 1;
+        lastFeedback = { type: "bad", text: `틀렸습니다! 정답은 "${ans}" 입니다.` };
+      }
+      saveDb();
+      renderHeader();
+      const banner = document.getElementById("fbBanner");
+      if (banner) {
+        banner.className = "feedback-banner show " + (ok ? "ok" : "bad");
+        banner.textContent = lastFeedback.text;
+      }
+      flashBoxEffect(ok ? "ok" : "bad");
     }
 
     document.getElementById("deckSelect").addEventListener("change", e => {
       db.activeDeckId = e.target.value;
       cardIdx = 0;
       flipped = false;
+      lastFeedback = null;
       saveDb();
       renderView();
     });
@@ -749,6 +861,7 @@
         b.classList.add("active");
         mode = b.dataset.mode;
         flipped = false;
+        lastFeedback = null;
         renderView();
       });
     });
@@ -759,6 +872,7 @@
         p.classList.add("active");
         dir = p.dataset.dir;
         flipped = false;
+        lastFeedback = null;
         renderView();
       });
     });
@@ -787,7 +901,8 @@
         id: `w-${Date.now()}-${i}`,
         en,
         ko: kos[i] || `${en} 뜻`,
-        ex: i === 0 ? ex : ""
+        ex: i === 0 ? ex : "",
+        mark: ""
       }));
 
       if (document.getElementById("addTarget").value === "new") {
@@ -801,6 +916,7 @@
 
       cardIdx = 0;
       flipped = false;
+      lastFeedback = null;
       saveDb();
       document.getElementById("wordEnInput").value = "";
       document.getElementById("wordKoInput").value = "";
@@ -828,6 +944,7 @@
         if (!Array.isArray(parsed.decks) || !parsed.decks.length) throw new Error();
         db = { ...INIT_DATA, ...parsed };
         cardIdx = 0;
+        lastFeedback = null;
         saveDb();
         document.getElementById("importModal").classList.remove("open");
         renderView();
