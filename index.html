@@ -1,30 +1,29 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Emma's Smart Vocab Studio ✨</title>
-<link rel="apple-touch-icon" href="https://bongboroboro-coder.github.io/vocab-study/icon.png" />
-<script>
-  (function () {
-    const c = document.createElement("canvas");
-    c.width = 180; c.height = 180;
-    const ctx = c.getContext("2d");
-    const g = ctx.createLinearGradient(0, 0, 180, 180);
-    g.addColorStop(0, "#6d28d9"); g.addColorStop(0.55, "#a855f7"); g.addColorStop(1, "#ec4899");
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.roundRect(0, 0, 180, 180, 40); ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath(); ctx.roundRect(42, 34, 96, 112, 12); ctx.fill();
-    ctx.fillStyle = "#fef08a";
-    ctx.beginPath(); ctx.roundRect(42, 34, 22, 112, 8); ctx.fill();
-    ctx.strokeStyle = "#6d28d9"; ctx.lineWidth = 7; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(74, 64); ctx.lineTo(122, 64); ctx.moveTo(74, 90); ctx.lineTo(122, 90); ctx.moveTo(74, 116); ctx.lineTo(106, 116); ctx.stroke();
-    const link = document.getElementById("dynamicIcon");
-    if (link) link.href = c.toDataURL("image/png");
-  })();
-</script>
+  <link id="dynamicIcon" rel="apple-touch-icon" href="https://bongboroboro-coder.github.io/vocab-study/icon.png" />
+  <script>
+    (function () {
+      const c = document.createElement("canvas");
+      c.width = 180; c.height = 180;
+      const ctx = c.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, 180, 180);
+      g.addColorStop(0, "#6d28d9"); g.addColorStop(0.55, "#a855f7"); g.addColorStop(1, "#ec4899");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.roundRect(0, 0, 180, 180, 40); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.roundRect(42, 34, 96, 112, 12); ctx.fill();
+      ctx.fillStyle = "#fef08a";
+      ctx.beginPath(); ctx.roundRect(42, 34, 22, 112, 8); ctx.fill();
+      ctx.strokeStyle = "#6d28d9"; ctx.lineWidth = 7; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(74, 64); ctx.lineTo(122, 64); ctx.moveTo(74, 90); ctx.lineTo(122, 90); ctx.moveTo(74, 116); ctx.lineTo(106, 116); ctx.stroke();
+      const link = document.getElementById("dynamicIcon");
+      if (link) link.href = c.toDataURL("image/png");
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,7 +50,6 @@
       scrollbar-width: none;
     }
 
-    /* iOS Safari 롱프레스 텍스트 선택 및 시스템 콜아웃 차단 */
     .no-callout {
       -webkit-touch-callout: none !important;
       -webkit-user-select: none !important;
@@ -59,7 +57,6 @@
       touch-action: manipulation;
     }
 
-    /* 비비드 보라-핑크 그라데이션 */
     .bg-studio-grad {
       background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
     }
@@ -67,7 +64,6 @@
       background: linear-gradient(135deg, #6D28D9 0%, #DB2777 100%);
     }
 
-    /* 플래시카드 정답(초록) & 오답(빨강) 상태 */
     .fc-front-correct {
       background-color: #DCFCE7 !important;
       border: 2.5px solid #10B981 !important;
@@ -96,7 +92,6 @@
       transform: translateY(2px);
     }
 
-    /* 플래시카드 3D 플립 & 슬라이드 */
     .fc-scene {
       perspective: 1200px;
       touch-action: pan-y;
@@ -186,17 +181,13 @@
   <!-- 메인 컨테이너 -->
   <div class="max-w-[480px] mx-auto px-3.5 pt-3">
 
-    <!-- ========================================================= -->
     <!-- 상단 비비드 보라-핑크 그라데이션 헤더 -->
-    <!-- ========================================================= -->
     <header id="studioHeader" class="bg-studio-grad rounded-3xl p-3.5 text-white shadow-lg relative">
       <div class="flex items-center justify-between gap-1.5">
-        <!-- 좌측 반짝이 배지 버튼 -->
         <button id="sparkleQuickBtn" type="button" title="랜덤 격려" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 hover:bg-white/30 border border-white/25 flex items-center justify-center text-base sm:text-lg shrink-0 btn-3d cursor-pointer">
           ✨
         </button>
 
-        <!-- 왼쪽 상단 커스텀 단어장 선택기 (짧은 탭: 전체 폭 드롭다운 / 0.5초 롱프레스: 목록 삭제 버튼) -->
         <div id="deckSelectorWrapper" class="flex-1 min-w-0">
           <button
             id="deckSelectorBtn"
@@ -207,18 +198,21 @@
             <span class="text-xs text-white/90 shrink-0">⌄</span>
           </button>
 
-          <p class="text-[10px] sm:text-[11px] font-semibold text-white/85 truncate mt-1 pl-1">
-            Emma's Smart Vocab Studio · 탭하여 전체 목록
-          </p>
+          <div class="flex items-center justify-between gap-1 mt-1 pl-1">
+            <p class="text-[10px] sm:text-[11px] font-semibold text-white/85 truncate">
+              Emma's Smart Vocab Studio · 탭하여 전체 목록
+            </p>
+            <span id="firebaseSyncBadge" class="shrink-0 text-[10px] font-extrabold bg-white/20 px-2 py-0.5 rounded-full">
+              ☁️ 연결 중...
+            </span>
+          </div>
         </div>
 
-        <!-- 에메랄드 초록색 + 단어 추가 버튼 -->
         <button id="openAddModalBtn" type="button" class="btn-3d shrink-0 bg-[#10B981] hover:bg-[#059669] text-white font-extrabold text-xs px-2.5 sm:px-3 py-2 rounded-2xl shadow-md flex items-center gap-1 cursor-pointer">
           <span>+</span>
           <span>단어 추가</span>
         </button>
 
-        <!-- 우측 사운드 토글 & 공유 버튼 -->
         <div class="flex items-center gap-1 shrink-0">
           <button id="soundToggleBtn" type="button" title="사운드 켜기/끄기" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 border border-white/25 flex items-center justify-center text-sm sm:text-base btn-3d cursor-pointer">
             🔊
@@ -229,7 +223,6 @@
         </div>
       </div>
 
-      <!-- 0.5초 길게 누르면 헤더 가로폭에 맞춰 넓게 나타나는 현재 목록 삭제 바 -->
       <div id="deckLongPressDeleteBox" class="hidden absolute left-3 right-3 top-[68px] z-50">
         <button
           id="deckLongPressDeleteBtn"
@@ -241,7 +234,6 @@
         </button>
       </div>
 
-      <!-- 짧은 탭 시 헤더 전체 가로폭(left: 12px; right: 12px)으로 넓게 펼쳐지는 단어장 목록 드롭다운 -->
       <div id="deckDropdownMenu" style="left: 12px; right: 12px; width: auto;" class="hidden absolute top-[68px] z-50 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
         <div class="px-4 py-2.5 bg-purple-50 border-b border-slate-100 flex items-center justify-between gap-2">
           <span class="text-xs font-black text-purple-800">📚 단어장 선택 (길게 누르거나 🗑️로 삭제)</span>
@@ -251,9 +243,7 @@
       </div>
     </header>
 
-    <!-- ========================================================= -->
     <!-- 가로 스크롤 학습 모드 탭 -->
-    <!-- ========================================================= -->
     <nav class="mt-3">
       <div id="tabsRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
         <button type="button" data-tab="list" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 shadow-xs border border-slate-200/70 cursor-pointer">
@@ -280,7 +270,7 @@
       </div>
     </nav>
 
-    <!-- 출제 방향 선택 바 (플래시카드 / 4지선다에서 노출) -->
+    <!-- 출제 방향 선택 바 -->
     <div id="directionBar" class="mt-2 bg-white rounded-2xl px-3 py-1.5 shadow-xs border border-slate-200/70 flex items-center justify-between">
       <span class="text-[11px] font-bold text-slate-400">출제 방향</span>
       <div class="flex items-center gap-1">
@@ -296,12 +286,9 @@
       </div>
     </div>
 
-    <!-- ========================================================= -->
     <!-- 메인 뷰 영역 -->
-    <!-- ========================================================= -->
     <main class="mt-3">
 
-      <!-- 모든 목록이 삭제되어 비어 있을 때만 표시되는 안내 뷰 -->
       <section id="view-empty" class="view-section hidden">
         <div class="bg-white rounded-3xl p-7 shadow-md border border-slate-100 text-center space-y-4">
           <div class="text-4xl">📚</div>
@@ -322,7 +309,6 @@
 
       <!-- 1. 🃏 플래시카드 뷰 -->
       <section id="view-flashcard" class="view-section space-y-3.5">
-        <!-- 상단 상태 바 ("카드 X / N" + ⭕ / ❌ + 리셋) -->
         <div class="bg-white rounded-2xl px-3.5 py-2.5 shadow-xs border border-slate-200/60 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
             <button id="fcPrevBtn" type="button" aria-label="이전 카드" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-black text-xs flex items-center justify-center disabled:opacity-35 cursor-pointer">
@@ -347,10 +333,8 @@
           </div>
         </div>
 
-        <!-- 3D 플래시카드 본체 -->
         <div id="fcSwipeArea" class="fc-scene w-full h-[335px] sm:h-[355px] select-none cursor-pointer">
           <div id="fcCardInner" class="fc-inner">
-            <!-- 앞면 (기본: 깨끗한 흰색 / 정답 시 초록색 / 오답 시 빨간색) -->
             <div id="fcFrontFace" class="fc-face bg-white shadow-lg border border-slate-100 p-5 flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
@@ -377,7 +361,6 @@
               </div>
             </div>
 
-            <!-- 뒷면 (기본: 보라-핑크 그라데이션 / 정답 시 초록 그라데이션 / 오답 시 빨간 그라데이션) -->
             <div id="fcBackFace" class="fc-face fc-back bg-card-back-default text-white shadow-lg p-5 flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
@@ -398,7 +381,6 @@
                 </h3>
               </div>
 
-              <!-- 반투명 예문 박스 -->
               <div id="fcBackExampleBox" class="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3.5 text-left space-y-1">
                 <p id="fcBackExampleEn" class="text-xs sm:text-sm font-bold text-white leading-snug">
                   The small plane slowly gained altitude above the trees.
@@ -411,7 +393,6 @@
           </div>
         </div>
 
-        <!-- 하단 OX 판정 버튼 -->
         <div class="grid grid-cols-2 gap-3 pt-0.5">
           <button id="fcWrongBtn" type="button" class="btn-3d bg-gradient-to-r from-rose-500 to-pink-600 text-white font-black text-sm sm:text-base py-3.5 rounded-2xl shadow-md cursor-pointer">
             ❌ 헷갈려요!
@@ -487,7 +468,7 @@
         </div>
       </section>
 
-      <!-- 5. 🏷️ 품사 맞추기 뷰 (예문 힌트 제외) -->
+      <!-- 5. 🏷️ 품사 맞추기 뷰 -->
       <section id="view-pos" class="view-section hidden space-y-3.5">
         <div class="bg-white rounded-2xl px-4 py-3 shadow-xs border border-slate-200/70 flex items-center justify-between">
           <span id="posProgress" class="text-xs sm:text-sm font-black text-purple-700">품사 1 / 30</span>
@@ -634,9 +615,7 @@
     </main>
   </div>
 
-  <!-- ========================================================= -->
   <!-- + 단어 추가 / 단어장 관리 모달 -->
-  <!-- ========================================================= -->
   <div id="addWordsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
     <div class="bg-white w-full max-w-md max-h-[88vh] overflow-y-auto rounded-3xl p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -678,7 +657,6 @@
         </button>
       </div>
 
-      <!-- 미리보기 리스트 -->
       <div id="draftSection" class="hidden space-y-2.5 pt-2 border-t border-slate-100">
         <div class="flex items-center justify-between">
           <span class="text-xs font-black text-emerald-700">자동 생성 결과 (터치하여 수정 가능)</span>
@@ -690,7 +668,6 @@
         </button>
       </div>
 
-      <!-- 등록된 단어장 목록 관리 & 기본값 복원 -->
       <div class="pt-2 border-t border-slate-100 space-y-2">
         <div class="flex items-center justify-between">
           <p class="text-xs font-black text-slate-600">등록된 단어장 목록 관리</p>
@@ -703,9 +680,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
   <!-- 🔗 공유 모달 -->
-  <!-- ========================================================= -->
   <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -715,7 +690,7 @@
         </button>
       </div>
       <p class="text-xs font-semibold text-slate-500 leading-relaxed">
-        현재 등록된 모든 단어장 데이터를 포함한 독립 실행 링크를 복사하거나 `.html` 파일로 전송할 수 있습니다.
+        Firebase 실시간 연동이 활성화되어 있어 같은 주소로 열면 자동 공유됩니다. 아래로 링크를 복사하거나 `.html` 파일로 전송할 수도 있습니다.
       </p>
       <div class="space-y-2.5">
         <button id="copyDataLinkBtn" type="button" class="btn-3d w-full bg-studio-grad text-white font-black text-sm py-3.5 rounded-2xl shadow-sm cursor-pointer">
@@ -732,9 +707,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- 커스텀 인앱 삭제 확인 모달 (window.confirm 차단 우회) -->
-  <!-- ========================================================= -->
+  <!-- 커스텀 인앱 삭제 확인 모달 -->
   <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center space-y-4">
       <div class="text-3xl">🗑️</div>
@@ -847,7 +820,7 @@
     ];
 
     // =========================================================================
-    // 3. 내장 영한 기초·핵심 단어 사전 (오프라인/빠른 조회용)
+    // 3. 내장 영한 기초·핵심 단어 사전
     // =========================================================================
     const SMART_DICT = {
       apple: { pos: "noun", meaning: "사과", example: "She ate a crisp red apple for lunch.", exampleKo: "그녀는 점심으로 아삭한 빨간 사과를 먹었다." },
@@ -994,7 +967,6 @@ For each English word given, provide:
       return parsed;
     }
 
-    // 무료 사전 API + 번역 API 클라이언트 폴백 (오프라인/API 실패 대비)
     async function lookupSingleWordFallback(entry) {
       const lower = entry.word.toLowerCase().trim();
       const builtin = SMART_DICT[lower] || HATCHET_3_WORDS.find(w => w.word.toLowerCase() === lower);
@@ -1067,10 +1039,12 @@ For each English word given, provide:
     }
 
     // =========================================================================
-    // 5. 상태 관리 및 로컬 저장소
+    // 5. 상태 관리, 로컬 저장소 & Firebase 실시간 연동
     // =========================================================================
     const STORAGE_SETS_KEY = "emma_vocab_sets_v6";
     const STORAGE_DELETED_DEFAULTS_KEY = "emma_vocab_deleted_defaults_v6";
+    const FIREBASE_DB_URL = "https://family-68977-default-rtdb.firebaseio.com";
+    const FIREBASE_VOCAB_PATH = "/emma_vocab_studio_v6.json";
     const EMBEDDED_SETS = null;
 
     function getDefaultSets() {
@@ -1131,6 +1105,19 @@ For each English word given, provide:
 
     let draftNewWords = [];
     let pendingDeleteSetId = null;
+
+    // Firebase 동기화 상태
+    let lastFirebaseSnapshot = "";
+    let isPushingFirebase = false;
+
+    function setFirebaseSyncBadge(text) {
+      const el = document.getElementById("firebaseSyncBadge");
+      if (el) el.textContent = text;
+    }
+
+    function getSnapshotString() {
+      return JSON.stringify({ sets, deletedDefaultIds });
+    }
 
     // =========================================================================
     // 6. Web Audio 효과음 & Web Speech API 음성 합성
@@ -1328,7 +1315,7 @@ For each English word given, provide:
     }
 
     // =========================================================================
-    // 8. 데이터 로드/저장 & 전체 폭 드롭다운 목록 렌더링
+    // 8. 데이터 로드/저장 (localStorage + Firebase Realtime DB)
     // =========================================================================
     function loadAppStorage() {
       if (Array.isArray(EMBEDDED_SETS)) {
@@ -1362,11 +1349,76 @@ For each English word given, provide:
       }
     }
 
-    function persistAllSets() {
+    function writeLocalOnly() {
       try {
         localStorage.setItem(STORAGE_SETS_KEY, JSON.stringify(sets));
         localStorage.setItem(STORAGE_DELETED_DEFAULTS_KEY, JSON.stringify(deletedDefaultIds));
       } catch (e) {}
+    }
+
+    async function pushVocabToFirebase() {
+      writeLocalOnly();
+      const snap = getSnapshotString();
+      isPushingFirebase = true;
+      setFirebaseSyncBadge("☁️ 저장 중...");
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}${FIREBASE_VOCAB_PATH}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            updatedAt: Date.now(),
+            sets,
+            deletedDefaultIds
+          })
+        });
+        if (!res.ok) throw new Error("Firebase write failed");
+        lastFirebaseSnapshot = snap;
+        setFirebaseSyncBadge("☁️ 실시간 연동됨");
+      } catch (e) {
+        setFirebaseSyncBadge("⚠️ 기기 저장됨");
+      } finally {
+        isPushingFirebase = false;
+      }
+    }
+
+    async function pullVocabFromFirebase(isInitial = false) {
+      if (isPushingFirebase) return;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}${FIREBASE_VOCAB_PATH}?t=${Date.now()}`, {
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error("Firebase read failed");
+        const data = await res.json();
+
+        if (data && Array.isArray(data.sets)) {
+          const remoteDeleted = Array.isArray(data.deletedDefaultIds) ? data.deletedDefaultIds : [];
+          const remoteSnap = JSON.stringify({ sets: data.sets, deletedDefaultIds: remoteDeleted });
+          if (remoteSnap !== lastFirebaseSnapshot) {
+            lastFirebaseSnapshot = remoteSnap;
+            sets = data.sets;
+            deletedDefaultIds = remoteDeleted;
+            if (sets.length > 0 && !sets.some(s => s.id === currentSetId)) {
+              currentSetId = sets[0].id;
+            } else if (sets.length === 0) {
+              currentSetId = "";
+            }
+            writeLocalOnly();
+            renderDeckSelectorUI();
+            renderManageSetsList();
+            populateSaveTargetSelect();
+            switchTab(currentTab);
+          }
+          setFirebaseSyncBadge("☁️ 실시간 연동됨");
+        } else if (isInitial) {
+          await pushVocabToFirebase();
+        }
+      } catch (e) {
+        if (isInitial) setFirebaseSyncBadge("⚠️ 연결 대기");
+      }
+    }
+
+    function persistAllSets() {
+      pushVocabToFirebase();
     }
 
     function getActiveSet() {
@@ -1468,6 +1520,7 @@ For each English word given, provide:
 
       renderDeckSelectorUI();
       renderManageSetsList();
+      populateSaveTargetSelect();
       switchTab(currentTab);
       showToast(`'${removed.name}' 목록이 삭제되었습니다.`);
     }
@@ -1560,7 +1613,7 @@ For each English word given, provide:
     }
 
     // =========================================================================
-    // 10. 🃏 플래시카드 (좌우 슬라이드 이동 + 정답 초록 / 오답 빨강 색상 유지)
+    // 10. 🃏 플래시카드
     // =========================================================================
     function applyFlashcardColorState(status, shake = false) {
       const frontFace = document.getElementById("fcFrontFace");
@@ -1585,21 +1638,16 @@ For each English word given, provide:
       if (status === "known") {
         frontFace.className = "fc-face fc-front-correct shadow-lg p-5 flex flex-col justify-between";
         backFace.className = "fc-face fc-back fc-back-correct shadow-lg p-5 flex flex-col justify-between";
-
         frontBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-emerald-600 text-white";
         backBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-white/25 text-white";
-
         frontStatus.textContent = "⭕ 외웠어요!";
         frontStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-emerald-700 border border-emerald-300";
         backStatus.textContent = "⭕ 외웠어요!";
         backStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-emerald-700";
-
         frontSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white text-emerald-700 border border-emerald-300 cursor-pointer";
         backSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white/25 hover:bg-white/35 text-white cursor-pointer";
-
         frontWord.className = "text-3xl sm:text-4xl font-black tracking-tight break-words text-emerald-950";
         frontHint.className = "text-xs font-semibold text-emerald-700/80 mt-3";
-
         backWordPos.className = "text-xs sm:text-sm font-bold text-white/90";
         backMeaning.className = "text-2xl sm:text-3xl font-black text-white mt-1.5 break-keep leading-snug";
         backExampleBox.className = "bg-white/20 backdrop-blur-xs border border-white/25 rounded-2xl p-3.5 text-left space-y-1";
@@ -1608,21 +1656,16 @@ For each English word given, provide:
       } else if (status === "unknown") {
         frontFace.className = "fc-face fc-front-wrong shadow-lg p-5 flex flex-col justify-between";
         backFace.className = "fc-face fc-back fc-back-wrong shadow-lg p-5 flex flex-col justify-between";
-
         frontBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-rose-600 text-white";
         backBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-white/25 text-white";
-
         frontStatus.textContent = "❌ 헷갈려요!";
         frontStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-rose-600 border border-rose-300";
         backStatus.textContent = "❌ 헷갈려요!";
         backStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-rose-600";
-
         frontSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white text-rose-600 border border-rose-300 cursor-pointer";
         backSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white/25 hover:bg-white/35 text-white cursor-pointer";
-
         frontWord.className = "text-3xl sm:text-4xl font-black tracking-tight break-words text-rose-950";
         frontHint.className = "text-xs font-semibold text-rose-700/80 mt-3";
-
         backWordPos.className = "text-xs sm:text-sm font-bold text-white/90";
         backMeaning.className = "text-2xl sm:text-3xl font-black text-white mt-1.5 break-keep leading-snug";
         backExampleBox.className = "bg-white/20 backdrop-blur-xs border border-white/25 rounded-2xl p-3.5 text-left space-y-1";
@@ -1636,19 +1679,14 @@ For each English word given, provide:
       } else {
         frontFace.className = "fc-face bg-white shadow-lg border border-slate-100 p-5 flex flex-col justify-between";
         backFace.className = "fc-face fc-back bg-card-back-default text-white shadow-lg p-5 flex flex-col justify-between";
-
         frontBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-purple-100 text-purple-700";
         backBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-white/20 text-white";
-
         frontStatus.className = "hidden";
         backStatus.className = "hidden";
-
         frontSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-purple-50 text-purple-700 border border-purple-100 cursor-pointer";
         backSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white cursor-pointer";
-
         frontWord.className = "text-3xl sm:text-4xl font-black tracking-tight break-words text-slate-900";
         frontHint.className = "text-xs font-semibold text-slate-400 mt-3";
-
         backWordPos.className = "text-xs sm:text-sm font-bold text-white/85";
         backMeaning.className = "text-2xl sm:text-3xl font-black text-white mt-1.5 break-keep leading-snug";
         backExampleBox.className = "bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3.5 text-left space-y-1";
@@ -1659,8 +1697,8 @@ For each English word given, provide:
 
     function renderFlashcard(slideDir = null) {
       const item = activeWords[fcIndex];
-      const state = fcCardStates[fcIndex] || { status: null, dir: resolveQuestionDirection() };
-      fcCardStates[fcIndex] = state;
+      const st = fcCardStates[fcIndex] || { status: null, dir: resolveQuestionDirection() };
+      fcCardStates[fcIndex] = st;
 
       const swipeArea = document.getElementById("fcSwipeArea");
       swipeArea.classList.remove("slide-next", "slide-prev");
@@ -1690,7 +1728,7 @@ For each English word given, provide:
       document.getElementById("fcBackExampleEn").textContent = item.example;
       document.getElementById("fcBackExampleKo").textContent = item.exampleKo;
 
-      if (state.dir === "en2ko") {
+      if (st.dir === "en2ko") {
         document.getElementById("fcFrontWord").textContent = item.word;
         document.getElementById("fcBackMeaning").textContent = item.meaning;
       } else {
@@ -1698,7 +1736,7 @@ For each English word given, provide:
         document.getElementById("fcBackMeaning").textContent = item.word;
       }
 
-      applyFlashcardColorState(state.status, false);
+      applyFlashcardColorState(st.status, false);
     }
 
     function flipFlashcard() {
@@ -1726,15 +1764,15 @@ For each English word given, provide:
       fcLocked = true;
 
       const item = activeWords[fcIndex];
-      const state = fcCardStates[fcIndex];
-      state.status = isKnown ? "known" : "unknown";
+      const st = fcCardStates[fcIndex];
+      st.status = isKnown ? "known" : "unknown";
 
       const knownCount = fcCardStates.filter(s => s && s.status === "known").length;
       const unknownCount = fcCardStates.filter(s => s && s.status === "unknown").length;
       document.getElementById("fcKnownStat").textContent = `⭕ ${knownCount}`;
       document.getElementById("fcUnknownStat").textContent = `❌ ${unknownCount}`;
 
-      applyFlashcardColorState(state.status, !isKnown);
+      applyFlashcardColorState(st.status, !isKnown);
 
       if (isKnown) {
         showFeedbackBanner(true);
@@ -2048,7 +2086,7 @@ For each English word given, provide:
     }
 
     // =========================================================================
-    // 14. 🏷️ 품사 맞추기 (예문 힌트 제외)
+    // 14. 🏷️ 품사 맞추기
     // =========================================================================
     function renderPosQuestion() {
       posLocked = false;
@@ -2100,7 +2138,7 @@ For each English word given, provide:
     }
 
     // =========================================================================
-    // 16. 📖 AI 짧은 스토리 & 영작 (Gemini AI 연동 + 로컬 폴백)
+    // 16. 📖 AI 짧은 스토리 & 영작
     // =========================================================================
     async function generateStory(wordsPool) {
       const picked = shuffleArray(wordsPool).slice(0, 5);
@@ -2178,10 +2216,9 @@ For each English word given, provide:
     }
 
     // =========================================================================
-    // 17. ➕ 단어 추가 / 기존 단어장에 추가 모달 로직 (AI + 다중 사전 자동 조회)
+    // 17. ➕ 단어 추가 / 기존 단어장에 추가 모달 로직
     // =========================================================================
     function parseRawWordEntries(rawText) {
-      // 줄바꿈 기준 분리 (단, 쉼표로 여러 영어 단어만 나열한 경우도 분리)
       const rawLines = rawText.split("\n").map(l => l.trim()).filter(Boolean);
       const entries = [];
 
@@ -2189,7 +2226,6 @@ For each English word given, provide:
         const cleaned = line.replace(/^\d+[.)\s]+/, "").trim();
         if (!cleaned) return;
 
-        // "단어 | 품사 | 뜻 | 예문 | 해석" 형식
         if (cleaned.includes("|")) {
           const cols = cleaned.split("|").map(c => c.trim());
           if (cols[0]) {
@@ -2204,7 +2240,6 @@ For each English word given, provide:
           return;
         }
 
-        // "word - 뜻" 또는 "word : 뜻" 형식
         const sepMatch = cleaned.match(/^([a-zA-Z\s'-]+?)\s*(?:—|–|-|:|\t)\s*(.+)$/);
         if (sepMatch) {
           entries.push({
@@ -2217,7 +2252,6 @@ For each English word given, provide:
           return;
         }
 
-        // 쉼표로 여러 단어 입력한 경우 ("apple, school, water")
         if (cleaned.includes(",")) {
           cleaned.split(",").map(s => s.trim()).filter(Boolean).forEach(w => {
             entries.push({ word: w, manualPos: "", manualMeaning: "", manualExample: "", manualExampleKo: "" });
@@ -2241,7 +2275,6 @@ For each English word given, provide:
       const entries = parseRawWordEntries(rawText);
       if (entries.length === 0) return [];
 
-      // 이미 5개 항목(| 구분자)을 모두 직접 입력한 항목은 그대로 사용하고, 나머지는 AI/사전 조회
       const needLookup = entries.filter(e => !(e.manualMeaning && e.manualExample && e.manualExampleKo));
       let aiMap = new Map();
 
@@ -2254,7 +2287,6 @@ For each English word given, provide:
             }
           });
         } catch (err) {
-          // Gemini AI 호출 실패 시 각 단어별 사전/번역 API 폴백 실행
           const fallbackResults = await Promise.all(needLookup.map(e => lookupSingleWordFallback(e)));
           fallbackResults.forEach(item => {
             if (item && item.word) {
@@ -2395,10 +2427,13 @@ For each English word given, provide:
     document.addEventListener("DOMContentLoaded", () => {
       loadAppStorage();
       renderDeckSelectorUI();
+      pullVocabFromFirebase(true);
 
-      // -----------------------------------------------------------------------
-      // 왼쪽 상단 커스텀 단어장 버튼: 짧은 탭 = 전체 폭 드롭다운 / 0.5초 길게 누르기 = 삭제 바 노출
-      // -----------------------------------------------------------------------
+      setInterval(() => pullVocabFromFirebase(false), 5000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) pullVocabFromFirebase(false);
+      });
+
       const deckBtn = document.getElementById("deckSelectorBtn");
       const studioHeader = document.getElementById("studioHeader");
       const longPressBox = document.getElementById("deckLongPressDeleteBox");
@@ -2511,7 +2546,6 @@ For each English word given, provide:
         }
       });
 
-      // 인앱 삭제 확인 모달 버튼
       document.getElementById("cancelDeleteModalBtn").addEventListener("click", () => {
         pendingDeleteSetId = null;
         document.getElementById("deleteConfirmModal").classList.add("hidden");
@@ -2524,7 +2558,6 @@ For each English word given, provide:
         document.getElementById("deleteConfirmModal").classList.add("hidden");
       });
 
-      // 빈 목록 화면 복원 버튼
       function restoreDefaultsAction() {
         deletedDefaultIds = [];
         sets = getDefaultSets();
@@ -2545,17 +2578,14 @@ For each English word given, provide:
       document.getElementById("restoreDefaultBtn").addEventListener("click", restoreDefaultsAction);
       document.getElementById("modalResetDefaultBtn").addEventListener("click", restoreDefaultsAction);
 
-      // 탭 클릭
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
 
-      // 상단 좌측 반짝이 격려 버튼
       document.getElementById("sparkleQuickBtn").addEventListener("click", () => {
         showFeedbackBanner(true);
       });
 
-      // 상단 우측 사운드 토글 버튼
       document.getElementById("soundToggleBtn").addEventListener("click", e => {
         soundEnabled = !soundEnabled;
         e.currentTarget.textContent = soundEnabled ? "🔊" : "🔇";
@@ -2565,7 +2595,6 @@ For each English word given, provide:
         showToast(soundEnabled ? "소리와 발음을 켰어요 🔊" : "음소거 상태입니다 🔇");
       });
 
-      // 공유 모달 열기/닫기
       const shareModal = document.getElementById("shareModal");
       document.getElementById("openShareModalBtn").addEventListener("click", () => {
         document.getElementById("shareLinkBox").classList.add("hidden");
@@ -2578,7 +2607,6 @@ For each English word given, provide:
         if (e.target === shareModal) shareModal.classList.add("hidden");
       });
 
-      // 출제 방향 버튼
       document.querySelectorAll(".dir-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           currentDir = btn.dataset.dir;
@@ -2597,7 +2625,6 @@ For each English word given, provide:
         });
       });
 
-      // 플래시카드 터치(탭 뒤집기) & 좌우 슬라이드(>45px 이전/다음 이동)
       const swipeArea = document.getElementById("fcSwipeArea");
       let touchStartX = 0;
       let touchStartY = 0;
@@ -2652,7 +2679,6 @@ For each English word given, provide:
       document.getElementById("fcWrongBtn").addEventListener("click", () => answerFlashcard(false));
       document.getElementById("fcRightBtn").addEventListener("click", () => answerFlashcard(true));
 
-      // 전체 단어장 컨트롤
       document.getElementById("playAllBtn").addEventListener("click", () => {
         if (isPlayingAll) stopPlayAll(false);
         else startPlayAll();
@@ -2676,10 +2702,8 @@ For each English word given, provide:
         renderWordListView();
       });
 
-      // 짝맞추기 새 판
       document.getElementById("matchNewRoundBtn").addEventListener("click", setupMatchBoard);
 
-      // 품사 퀴즈 선택 (예문 힌트 제외)
       document.querySelectorAll(".pos-choice-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           if (posLocked) return;
@@ -2714,7 +2738,6 @@ For each English word given, provide:
         });
       });
 
-      // 스펠링 퀴즈
       document.getElementById("spellHintBtn").addEventListener("click", () => {
         if (spellLocked) return;
         const item = activeWords[spellIndex];
@@ -2758,7 +2781,6 @@ For each English word given, provide:
         }, 1350);
       });
 
-      // 스토리 & 영작
       document.getElementById("newStoryBtn").addEventListener("click", () => generateStory(getActiveSet().words));
       document.getElementById("speakStoryBtn").addEventListener("click", () => speakEnglish(currentStoryText, 0.92));
       document.getElementById("toggleStoryKoBtn").addEventListener("click", () => {
@@ -2800,7 +2822,6 @@ For each English word given, provide:
         }
       });
 
-      // 공유 기능
       document.getElementById("copyDataLinkBtn").addEventListener("click", () => {
         const htmlStr = createStandaloneHtml();
         const dataUri = "data:text/html;charset=utf-8," + encodeURIComponent(htmlStr);
@@ -2849,7 +2870,6 @@ For each English word given, provide:
         showToast("HTML 파일로 저장되었습니다!");
       });
 
-      // + 단어 추가 모달 이벤트
       const addModal = document.getElementById("addWordsModal");
       document.getElementById("openAddModalBtn").addEventListener("click", () => {
         populateSaveTargetSelect();
@@ -2874,7 +2894,6 @@ For each English word given, provide:
         renderDraftList();
       });
 
-      // AI + 사전 자동 채우기 버튼
       const autoFillBtn = document.getElementById("autoFillBtn");
       const autoFillSpinner = document.getElementById("autoFillSpinner");
       const autoFillBtnText = document.getElementById("autoFillBtnText");
@@ -2908,7 +2927,6 @@ For each English word given, provide:
         }
       });
 
-      // 저장 버튼 (자동 채우기를 먼저 누르지 않고 바로 저장을 눌러도 자동으로 뜻을 채워 저장!)
       document.getElementById("saveNewSetBtn").addEventListener("click", async () => {
         if (draftNewWords.length === 0) {
           const text = document.getElementById("pasteWordsArea").value.trim();
@@ -2947,15 +2965,14 @@ For each English word given, provide:
         document.getElementById("pasteWordsArea").value = "";
         renderDraftList();
         renderDeckSelectorUI();
+        populateSaveTargetSelect();
         addModal.classList.add("hidden");
         switchTab("flashcard");
       });
 
-      // 결과 화면 버튼
       document.getElementById("resultRetryBtn").addEventListener("click", () => switchTab(currentTab));
       document.getElementById("resultGoFlashBtn").addEventListener("click", () => switchTab("flashcard"));
 
-      // 초기 진입: 플래시카드 탭 시작
       switchTab("flashcard");
     });
   </script>
