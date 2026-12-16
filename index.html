@@ -1104,17 +1104,17 @@ For each English word given, provide:
     let audioCtx = null;
     let preferredVoice = null;
 
-    function pickBestEnglishVoice() {
+function pickBestEnglishVoice() {
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       if (voices.length === 0) return null;
 
       const priorityMatchers = [
-        v => /en[-_](US|GB)/i.test(v.lang) && /(Ava|Allison|Samantha|Nicky|Evan|Daniel|Serena|Oliver)/i.test(v.name) && /(Premium|Enhanced)/i.test(v.name),
-        v => v.lang === "en-US" && /(Ava|Allison|Samantha|Nicky|Evan)/i.test(v.name),
+        v => /en[-_](US|GB)/i.test(v.lang) && /(Ava|Samantha|Nicky|Allison|Zoe|Serena|Jenny|Aria)/i.test(v.name) && /(Premium|Enhanced|Natural)/i.test(v.name),
+        v => v.lang === "en-US" && /(Ava|Samantha|Nicky|Allison|Zoe)/i.test(v.name),
         v => v.lang === "en-US" && /Google US English/i.test(v.name),
-        v => v.lang === "en-GB" && /(Daniel|Serena|Oliver|Google UK English)/i.test(v.name),
-        v => v.lang === "en-US" && !/compact|espeak|robot|eloquence/i.test(v.name),
+        v => v.lang === "en-GB" && /(Serena|Kate|Martha|Google UK English Female)/i.test(v.name),
+        v => /^en[-_](US|GB)/i.test(v.lang) && !/compact|espeak|robot|eloquence|fred|ralph|albert|bruce|junior/i.test(v.name),
         v => /^en[-_]/i.test(v.lang)
       ];
 
@@ -1189,7 +1189,7 @@ For each English word given, provide:
       } catch (e) {}
     }
 
-    function speakEnglish(text, rate = null, onDone = null) {
+function speakEnglish(text, rate = null, onDone = null) {
       if (!text || !soundEnabled) {
         if (typeof onDone === "function") onDone();
         return;
@@ -1201,7 +1201,7 @@ For each English word given, provide:
 
       const trimmed = String(text).trim();
       const wordCount = trimmed.split(/\s+/).length;
-      const effectiveRate = rate !== null ? rate : (wordCount <= 2 ? 0.84 : 0.94);
+      const effectiveRate = rate !== null ? rate : (wordCount <= 2 ? 0.88 : 0.96);
 
       const runUtterance = () => {
         try {
@@ -1211,7 +1211,7 @@ For each English word given, provide:
           const utter = new SpeechSynthesisUtterance(trimmed);
           utter.lang = preferredVoice?.lang || "en-US";
           utter.rate = effectiveRate;
-          utter.pitch = 1.0;
+          utter.pitch = 1.15;
           if (preferredVoice) utter.voice = preferredVoice;
 
           let finished = false;
