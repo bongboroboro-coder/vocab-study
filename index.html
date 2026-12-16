@@ -3,43 +3,141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Emma's Smart Vocab Studio ✨</title>
-  <link id="dynamicIcon" rel="apple-touch-icon" href="https://bongboroboro-coder.github.io/vocab-study/icon.png" />
-  <script>
-    (function () {
-      const c = document.createElement("canvas");
-      c.width = 180; c.height = 180;
-      const ctx = c.getContext("2d");
-      const g = ctx.createLinearGradient(0, 0, 180, 180);
-      g.addColorStop(0, "#6d28d9"); g.addColorStop(0.55, "#a855f7"); g.addColorStop(1, "#ec4899");
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.roundRect(0, 0, 180, 180, 40); ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath(); ctx.roundRect(42, 34, 96, 112, 12); ctx.fill();
-      ctx.fillStyle = "#fef08a";
-      ctx.beginPath(); ctx.roundRect(42, 34, 22, 112, 8); ctx.fill();
-      ctx.strokeStyle = "#6d28d9"; ctx.lineWidth = 7; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(74, 64); ctx.lineTo(122, 64); ctx.moveTo(74, 90); ctx.lineTo(122, 90); ctx.moveTo(74, 116); ctx.lineTo(106, 116); ctx.stroke();
-      const link = document.getElementById("dynamicIcon");
-      if (link) link.href = c.toDataURL("image/png");
-    })();
-  </script>
+  <title>Emma's Smart Vocab Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans KR"', 'sans-serif']
+          },
+          colors: {
+            brandPurple: '#6A4CFF',
+            brandPink: '#FF4F8B',
+            brandCoral: '#FF7A59',
+            softBg: '#F6F7FB',
+            cardBg: '#FFFFFF',
+            softWell: '#F3F4F8'
+          }
+        }
+      }
+    };
+  </script>
   <style>
     * {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
     }
 
     body {
-      background-color: #F3F4F8;
-      color: #1E293B;
-      min-height: 100vh;
-      overflow-x: hidden;
+      background-color: #F6F7FB;
+      color: #1A1D29;
+      font-family: "Plus Jakarta Sans", "Noto Sans KR", sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    .bg-studio-grad {
+      background: linear-gradient(135deg, #6A4CFF 0%, #FF4F8B 55%, #FF7A59 100%);
+    }
+
+    .bg-card-back-default {
+      background: linear-gradient(145deg, #6A4CFF 0%, #9B4DFF 50%, #FF4F8B 100%);
+    }
+
+    .fc-front-correct {
+      background: linear-gradient(145deg, #ECFDF5 0%, #D1FAE5 100%);
+      border: 2px solid #10B981;
+    }
+
+    .fc-back-correct {
+      background: linear-gradient(145deg, #059669 0%, #10B981 100%);
+    }
+
+    .fc-front-wrong {
+      background: linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 2px solid #F59E0B;
+    }
+
+    .fc-back-wrong {
+      background: linear-gradient(145deg, #D97706 0%, #F59E0B 100%);
+    }
+
+    .btn-3d {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .fc-scene {
+      perspective: 1200px;
+      touch-action: pan-y;
+    }
+
+    .fc-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .fc-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 28px;
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes slideFromRight {
+      0% { opacity: 0.35; transform: translateX(36px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes slideFromLeft {
+      0% { opacity: 0.35; transform: translateX(-36px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .slide-next {
+      animation: slideFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slide-prev {
+      animation: slideFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popBanner {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.92); }
+      18% { opacity: 1; transform: translateY(0) scale(1.03); }
+      85% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-8px) scale(0.96); }
+    }
+
+    .animate-pop-banner {
+      animation: popBanner 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.025); }
+    }
+
+    .animate-soft-pulse {
+      animation: softPulse 0.36s ease-in-out;
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -50,721 +148,558 @@
       scrollbar-width: none;
     }
 
-    .no-callout {
-      -webkit-touch-callout: none !important;
-      -webkit-user-select: none !important;
-      user-select: none !important;
-      touch-action: manipulation;
-    }
-
-    .bg-studio-grad {
-      background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
-    }
-    .bg-card-back-default {
-      background: linear-gradient(135deg, #6D28D9 0%, #DB2777 100%);
-    }
-
-    .fc-front-correct {
-      background-color: #DCFCE7 !important;
-      border: 2.5px solid #10B981 !important;
-      color: #064E3B !important;
-    }
-    .fc-back-correct {
-      background: linear-gradient(135deg, #059669 0%, #10B981 100%) !important;
-      border: 2.5px solid #6EE7B7 !important;
-      color: #FFFFFF !important;
-    }
-    .fc-front-wrong {
-      background-color: #FEE2E2 !important;
-      border: 2.5px solid #EF4444 !important;
-      color: #7F1D1D !important;
-    }
-    .fc-back-wrong {
-      background: linear-gradient(135deg, #DC2626 0%, #F43F5E 100%) !important;
-      border: 2.5px solid #FCA5A5 !important;
-      color: #FFFFFF !important;
-    }
-
-    .btn-3d {
-      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
-    }
-    .btn-3d:active {
-      transform: translateY(2px);
-    }
-
-    .fc-scene {
-      perspective: 1200px;
-      touch-action: pan-y;
-    }
-    .fc-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-    .fc-inner.is-flipped {
-      transform: rotateY(180deg);
-    }
-    .fc-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1.65rem;
-      transition: background 0.28s ease, background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
-    }
-    .fc-back {
-      transform: rotateY(180deg);
-    }
-
-    @keyframes slideInRight {
-      0% { opacity: 0.35; transform: translateX(48px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes slideInLeft {
-      0% { opacity: 0.35; transform: translateX(-48px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
-    .slide-next {
-      animation: slideInRight 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .slide-prev {
-      animation: slideInLeft 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes boingShake {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      18% { transform: translateX(-9px) rotate(-2deg); }
-      36% { transform: translateX(9px) rotate(2deg); }
-      54% { transform: translateX(-6px) rotate(-1.2deg); }
-      72% { transform: translateX(6px) rotate(1.2deg); }
-      88% { transform: translateX(-3px) rotate(-0.5deg); }
-    }
-    .animate-boing {
-      animation: boingShake 0.45s ease-in-out;
-    }
-
-    @keyframes popBanner {
-      0% { opacity: 0; transform: translate(-50%, -14px) scale(0.92); }
-      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-    }
-    .animate-pop-banner {
-      animation: popBanner 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .masked-blur {
-      filter: blur(6px);
+    .meaning-mask.masked-blur {
+      filter: blur(7px);
       user-select: none;
-      opacity: 0.45;
-      transition: filter 0.2s ease, opacity 0.2s ease;
+      transition: filter 0.2s ease;
     }
-    .masked-blur.revealed {
-      filter: none;
-      opacity: 1;
+    .meaning-mask.masked-blur.revealed {
+      filter: blur(0);
     }
   </style>
 </head>
-<body class="pb-16">
+<body class="min-h-screen flex flex-col items-center justify-start selection:bg-purple-200">
+  <div id="appShell" class="w-full max-w-[440px] min-h-screen bg-[#F6F7FB] flex flex-col relative pb-8 shadow-xl">
 
-  <!-- 상단 칭찬/오답 플로팅 배너 -->
-  <div id="floatingFeedback" class="hidden pointer-events-none fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md">
-    <div id="floatingFeedbackBox" class="rounded-2xl px-4 py-3 shadow-2xl border-2 text-center">
-      <p id="floatingFeedbackEn" class="text-sm sm:text-base font-black tracking-tight"></p>
-      <p id="floatingFeedbackKo" class="text-xs font-bold mt-0.5 opacity-95"></p>
+    <!-- 상단 플로팅 응원/칭찬 배너 -->
+    <div id="floatingFeedback" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] pointer-events-none">
+      <div id="floatingFeedbackBox" class="rounded-2xl px-4 py-3 shadow-2xl border-2 text-center">
+        <p id="floatingFeedbackEn" class="text-sm sm:text-base font-black tracking-tight"></p>
+        <p id="floatingFeedbackKo" class="text-xs font-bold mt-0.5 opacity-95"></p>
+      </div>
     </div>
-  </div>
 
-  <!-- 하단 토스트 메시지 -->
-  <div id="toastBanner" class="hidden pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap"></div>
+    <!-- 상단 토스트 알림 -->
+    <div id="toastBanner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-xl pointer-events-none whitespace-nowrap"></div>
 
-  <!-- 메인 컨테이너 -->
-  <div class="max-w-[480px] mx-auto px-3.5 pt-3">
-
-    <!-- 상단 비비드 보라-핑크 그라데이션 헤더 -->
-    <header id="studioHeader" class="bg-studio-grad rounded-3xl p-3.5 text-white shadow-lg relative">
-      <div class="flex items-center justify-between gap-1.5">
-        <button id="sparkleQuickBtn" type="button" title="랜덤 격려" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 hover:bg-white/30 border border-white/25 flex items-center justify-center text-base sm:text-lg shrink-0 btn-3d cursor-pointer">
-          ✨
-        </button>
-
-        <div id="deckSelectorWrapper" class="flex-1 min-w-0">
-          <button
-            id="deckSelectorBtn"
-            type="button"
-            class="no-callout w-full bg-white/20 hover:bg-white/25 active:bg-white/30 text-white font-extrabold text-xs sm:text-sm rounded-full pl-3.5 pr-3 py-1.5 border border-white/25 flex items-center justify-between gap-1.5 cursor-pointer"
-          >
-            <span id="deckSelectorLabel" class="truncate">HATCHET 3 (전체 30단어)</span>
-            <span class="text-xs text-white/90 shrink-0">⌄</span>
+    <!-- ===================================================================== -->
+    <!-- 상단 헤더 -->
+    <!-- ===================================================================== -->
+    <header id="studioHeader" class="bg-studio-grad text-white px-4 pt-4 pb-5 rounded-b-[28px] shadow-md relative z-30">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="sparkleQuickBtn" type="button" title="응원 메시지 보기" class="btn-3d w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl shadow-inner shrink-0 cursor-pointer">
+            ✨
           </button>
-
-          <div class="flex items-center justify-between gap-1 mt-1 pl-1">
-            <p class="text-[10px] sm:text-[11px] font-semibold text-white/85 truncate">
-              Emma's Smart Vocab Studio · 탭하여 전체 목록
-            </p>
-            <span id="firebaseSyncBadge" class="shrink-0 text-[10px] font-extrabold bg-white/20 px-2 py-0.5 rounded-full">
-              ☁️ 연결 중...
-            </span>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-black tracking-tight leading-tight truncate">
+              Emma's Smart Vocab Studio
+            </h1>
+            <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+              <p class="text-[11px] text-white/85 font-medium truncate">
+                AI 단어장 · 퀴즈 · 스토리 · 음성
+              </p>
+              <span id="firebaseSyncBadge" class="text-[10px] font-extrabold px-2 py-0.2 rounded-full bg-white/20 text-white">
+                ☁️ 동기화 대기
+              </span>
+            </div>
           </div>
         </div>
 
-        <button id="openAddModalBtn" type="button" class="btn-3d shrink-0 bg-[#10B981] hover:bg-[#059669] text-white font-extrabold text-xs px-2.5 sm:px-3 py-2 rounded-2xl shadow-md flex items-center gap-1 cursor-pointer">
-          <span>+</span>
-          <span>단어 추가</span>
-        </button>
-
-        <div class="flex items-center gap-1 shrink-0">
-          <button id="soundToggleBtn" type="button" title="사운드 켜기/끄기" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 border border-white/25 flex items-center justify-center text-sm sm:text-base btn-3d cursor-pointer">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="openShareModalBtn" type="button" title="공유 및 내보내기" class="btn-3d bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs font-extrabold px-2.5 py-2 rounded-2xl flex items-center gap-1 cursor-pointer">
+            <span>🔗</span>
+            <span>공유</span>
+          </button>
+          <button id="openAddModalBtn" type="button" class="btn-3d bg-white text-purple-700 hover:bg-purple-50 text-xs font-extrabold px-3 py-2 rounded-2xl shadow-sm flex items-center gap-1 cursor-pointer">
+            <span>＋</span>
+            <span>단어 추가</span>
+          </button>
+          <button id="soundToggleBtn" type="button" title="소리 켜기/끄기" class="btn-3d w-9 h-9 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-md flex items-center justify-center text-base cursor-pointer">
             🔊
           </button>
-          <button id="openShareModalBtn" type="button" title="공유하기" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 border border-white/25 flex items-center justify-center text-sm sm:text-base btn-3d cursor-pointer">
-            🔗
-          </button>
         </div>
       </div>
 
-      <div id="deckLongPressDeleteBox" class="hidden absolute left-3 right-3 top-[68px] z-50">
-        <button
-          id="deckLongPressDeleteBtn"
-          type="button"
-          class="btn-3d w-full bg-rose-600 hover:bg-rose-700 text-white font-black text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-2xl border-2 border-white flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>🗑️</span>
-          <span class="break-words text-left">'<span id="longPressDeckNameText">HATCHET 3 (전체 30단어)</span>' 목록 삭제</span>
+      <!-- 단어장 선택 드롭다운 + 길게 누르기 삭제 팝오버 -->
+      <div class="mt-3.5 relative">
+        <button id="deckSelectorBtn" type="button" class="w-full bg-white/15 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-extrabold rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none">
+          <span id="deckSelectorLabel" class="truncate text-left">HATCHET 3 (전체 30단어)</span>
+          <span class="text-white/90 text-xs shrink-0">▼</span>
         </button>
-      </div>
 
-      <div id="deckDropdownMenu" style="left: 12px; right: 12px; width: auto;" class="hidden absolute top-[68px] z-50 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-        <div class="px-4 py-2.5 bg-purple-50 border-b border-slate-100 flex items-center justify-between gap-2">
-          <span class="text-xs font-black text-purple-800">📚 단어장 선택 (길게 누르거나 🗑️로 삭제)</span>
-          <button id="closeDropdownBtn" type="button" class="text-xs font-black text-slate-400 hover:text-slate-600 px-1.5 py-0.5 cursor-pointer">✕</button>
+        <div id="deckLongPressDeleteBox" class="hidden absolute left-0 right-0 top-full mt-2 bg-white text-slate-900 rounded-2xl shadow-2xl border-2 border-rose-200 p-3 z-40">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold text-rose-500">길게 눌러서 선택됨</p>
+              <p id="longPressDeckNameText" class="text-xs sm:text-sm font-black text-slate-800 truncate"></p>
+            </div>
+            <button id="deckLongPressDeleteBtn" type="button" class="btn-3d shrink-0 bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-sm cursor-pointer">
+              🗑️ 이 목록 삭제
+            </button>
+          </div>
         </div>
-        <div id="deckDropdownItems" class="max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+
+        <div id="deckDropdownMenu" class="hidden absolute left-0 right-0 top-full mt-2 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-40">
+          <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-slate-500">단어장 선택 (옆 휴지통으로 바로 삭제 가능)</span>
+            <button id="closeDropdownBtn" type="button" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 cursor-pointer">닫기 ✕</button>
+          </div>
+          <div id="deckDropdownItems" class="max-h-64 overflow-y-auto divide-y divide-slate-100"></div>
+        </div>
       </div>
     </header>
 
-    <!-- 가로 스크롤 학습 모드 탭 -->
-    <nav class="mt-3">
-      <div id="tabsRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-        <button type="button" data-tab="list" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 shadow-xs border border-slate-200/70 cursor-pointer">
-          📋 전체 단어장
-        </button>
-        <button type="button" data-tab="flashcard" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-studio-grad text-white shadow-md cursor-pointer">
-          🃏 플래시카드
-        </button>
-        <button type="button" data-tab="quiz" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 shadow-xs border border-slate-200/70 cursor-pointer">
-          🎯 4지선다
-        </button>
-        <button type="button" data-tab="match" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 shadow-xs border border-slate-200/70 cursor-pointer">
-          ⚡ 짝맞추기
-        </button>
-        <button type="button" data-tab="pos" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 shadow-xs border border-slate-200/70 cursor-pointer">
-          🏷️ 품사
-        </button>
-        <button type="button" data-tab="spelling" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 shadow-xs border border-slate-200/70 cursor-pointer">
-          ⌨️ 스펠링
-        </button>
-        <button type="button" data-tab="story" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 shadow-xs border border-slate-200/70 cursor-pointer">
-          📖 스토리/영작
-        </button>
-      </div>
+    <!-- ===================================================================== -->
+    <!-- 7개 학습 모드 탭 바 -->
+    <!-- ===================================================================== -->
+    <nav id="modeTabBar" class="px-3 pt-3 pb-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+      <button data-tab="flashcard" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">🃏 플래시카드</button>
+      <button data-tab="list" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">📋 전체 단어장</button>
+      <button data-tab="quiz" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">🎯 4지선다 퀴즈</button>
+      <button data-tab="match" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">⚡ 짝맞추기</button>
+      <button data-tab="pos" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">🏷️ 품사 맞추기</button>
+      <button data-tab="spelling" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">⌨️ 스펠링</button>
+      <button data-tab="story" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">📖 AI 스토리·영작</button>
     </nav>
 
     <!-- 출제 방향 선택 바 -->
-    <div id="directionBar" class="mt-2 bg-white rounded-2xl px-3 py-1.5 shadow-xs border border-slate-200/70 flex items-center justify-between">
-      <span class="text-[11px] font-bold text-slate-400">출제 방향</span>
-      <div class="flex items-center gap-1">
-        <button type="button" data-dir="en2ko" class="dir-btn text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-purple-100 text-purple-700 cursor-pointer">
-          영어 → 한글
-        </button>
-        <button type="button" data-dir="ko2en" class="dir-btn text-[11px] font-extrabold px-2.5 py-1 rounded-xl text-slate-500 cursor-pointer">
-          한글 → 영어
-        </button>
-        <button type="button" data-dir="mixed" class="dir-btn text-[11px] font-extrabold px-2.5 py-1 rounded-xl text-slate-500 cursor-pointer">
-          랜덤
-        </button>
+    <div id="directionBar" class="px-4 pt-2 pb-1 flex items-center justify-between gap-2">
+      <span class="text-[11px] font-bold text-slate-500">출제 방향</span>
+      <div class="bg-white p-1 rounded-2xl shadow-2xs border border-slate-200/70 flex items-center gap-1">
+        <button data-dir="en2ko" class="dir-btn text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-purple-100 text-purple-700 cursor-pointer">영어→한글</button>
+        <button data-dir="ko2en" class="dir-btn text-[11px] font-extrabold px-2.5 py-1 rounded-xl text-slate-500 cursor-pointer">한글→영어</button>
+        <button data-dir="mixed" class="dir-btn text-[11px] font-extrabold px-2.5 py-1 rounded-xl text-slate-500 cursor-pointer">혼합</button>
       </div>
     </div>
 
-    <!-- 메인 뷰 영역 -->
-    <main class="mt-3">
+    <!-- ===================================================================== -->
+    <!-- 메인 학습 영역 -->
+    <!-- ===================================================================== -->
+    <main id="mainContent" class="flex-1 px-4 pt-2 flex flex-col">
 
-      <section id="view-empty" class="view-section hidden">
-        <div class="bg-white rounded-3xl p-7 shadow-md border border-slate-100 text-center space-y-4">
-          <div class="text-4xl">📚</div>
-          <h2 class="text-lg font-black text-slate-900">등록된 단어장 목록이 없습니다</h2>
-          <p class="text-xs font-semibold text-slate-500 leading-relaxed">
-            상단의 <strong>+ 단어 추가</strong> 버튼으로 새 단어장을 만들거나,<br />아래 버튼으로 기본 단어장을 복원할 수 있습니다.
+      <!-- 빈 단어장 안내 화면 -->
+      <section id="view-empty" class="hidden flex-1 flex flex-col items-center justify-center text-center bg-white rounded-3xl p-6 shadow-sm my-2 space-y-4">
+        <div class="w-16 h-16 rounded-3xl bg-purple-100 text-purple-600 flex items-center justify-center text-3xl">📚</div>
+        <div class="space-y-1">
+          <h2 class="text-lg font-black text-slate-900">표시할 단어장이 없습니다</h2>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">
+            새 단어장을 만들거나 기본 HATCHET 3 단어장을 복원해 보세요!
           </p>
-          <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-1">
-            <button id="emptyAddBtn" type="button" class="btn-3d bg-[#10B981] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-2xl cursor-pointer">
-              + 새 단어장 만들기
-            </button>
-            <button id="restoreDefaultBtn" type="button" class="btn-3d bg-studio-grad text-white font-black text-xs sm:text-sm px-5 py-3 rounded-2xl cursor-pointer">
-              🔄 기본 단어장 복원
-            </button>
-          </div>
+        </div>
+        <div class="flex flex-col w-full gap-2.5 pt-1">
+          <button id="emptyAddBtn" type="button" class="btn-3d w-full bg-studio-grad text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-md cursor-pointer">
+            ＋ 새 단어장 만들기
+          </button>
+          <button id="restoreDefaultBtn" type="button" class="btn-3d w-full bg-[#F3F4F8] hover:bg-slate-200/70 text-slate-700 font-extrabold text-xs sm:text-sm py-3 rounded-2xl cursor-pointer">
+            🔄 기본 HATCHET 3 단어장 복원
+          </button>
         </div>
       </section>
 
-      <!-- 1. 🃏 플래시카드 뷰 -->
-      <section id="view-flashcard" class="view-section space-y-3.5">
-        <div class="bg-white rounded-2xl px-3.5 py-2.5 shadow-xs border border-slate-200/60 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <button id="fcPrevBtn" type="button" aria-label="이전 카드" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-black text-xs flex items-center justify-center disabled:opacity-35 cursor-pointer">
-              ◀
-            </button>
-            <span id="fcCounter" class="text-xs sm:text-sm font-black text-indigo-950">카드 1 / 30</span>
-            <button id="fcNextNavBtn" type="button" aria-label="다음 카드" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-black text-xs flex items-center justify-center disabled:opacity-35 cursor-pointer">
-              ▶
-            </button>
-          </div>
-
-          <div class="flex items-center gap-1.5">
-            <span id="fcKnownStat" class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black px-2.5 py-1 rounded-full">
-              ⭕ 0
-            </span>
-            <span id="fcUnknownStat" class="inline-flex items-center gap-1 bg-rose-50 text-rose-600 border border-rose-200 text-xs font-black px-2.5 py-1 rounded-full">
-              ❌ 0
-            </span>
-            <button id="fcShuffleResetBtn" type="button" title="초기화 및 섞기" class="w-7 h-7 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-700 font-black text-xs flex items-center justify-center cursor-pointer">
-              🔄
-            </button>
+      <!-- 1. 플래시카드 탭 -->
+      <section id="view-flashcard" class="view-section flex-1 flex flex-col justify-between gap-3 py-1">
+        <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 px-1">
+          <span id="fcCounter">카드 1 / 30</span>
+          <div class="flex items-center gap-2">
+            <span id="fcKnownStat" class="text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">⭕ 0</span>
+            <span id="fcUnknownStat" class="text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full">💪 0</span>
           </div>
         </div>
 
-        <div id="fcSwipeArea" class="fc-scene w-full h-[335px] sm:h-[355px] select-none cursor-pointer">
-          <div id="fcCardInner" class="fc-inner">
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <button id="fcPrevBtn" type="button" class="btn-3d bg-white hover:bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-2xs cursor-pointer disabled:opacity-35">
+            ◀ 이전 카드
+          </button>
+          <button id="fcShuffleResetBtn" type="button" class="btn-3d bg-white hover:bg-slate-50 border border-slate-200/80 text-purple-700 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-2xs cursor-pointer">
+            🔀 새로 섞기
+          </button>
+          <button id="fcNextNavBtn" type="button" class="btn-3d bg-white hover:bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-2xs cursor-pointer disabled:opacity-35">
+            다음 카드 ▶
+          </button>
+        </div>
+
+        <div id="fcSwipeArea" class="fc-scene w-full h-[330px] sm:h-[350px] select-none cursor-pointer">
+          <div id="fcCardInner" class="fc-card-inner">
             <div id="fcFrontFace" class="fc-face bg-white shadow-lg border border-slate-100 p-5 flex flex-col justify-between">
               <div class="flex items-center justify-between">
+                <span id="fcFrontBadge" class="text-xs font-black px-3 py-1 rounded-full bg-purple-100 text-purple-700">#1</span>
                 <div class="flex items-center gap-1.5">
-                  <span id="fcFrontBadge" class="text-xs font-black px-3 py-1 rounded-full bg-purple-100 text-purple-700">#1</span>
                   <span id="fcFrontStatusBadge" class="hidden text-xs font-black px-2.5 py-1 rounded-full"></span>
+                  <button id="fcFrontSpeakBtn" type="button" class="btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-purple-50 text-purple-700 border border-purple-100 cursor-pointer">
+                    🔊 발음 듣기
+                  </button>
                 </div>
-                <button id="fcFrontSpeakBtn" type="button" class="btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-purple-50 text-purple-700 border border-purple-100 cursor-pointer">
-                  🔊 듣기
-                </button>
               </div>
 
-              <div class="text-center my-auto px-2">
-                <h2 id="fcFrontWord" class="text-3xl sm:text-4xl font-black tracking-tight break-words text-slate-900">
+              <div class="my-auto text-center px-2">
+                <p id="fcFrontWord" class="text-3xl sm:text-4xl font-black tracking-tight break-words text-slate-900">
                   altitude
-                </h2>
+                </p>
                 <p id="fcFrontSubHint" class="text-xs font-semibold text-slate-400 mt-3">
-                  카드를 터치해 뜻과 예문 보기 · 좌우 슬라이드 이동
+                  탭하여 뜻 보기 · 좌우 스와이프 이동
                 </p>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] font-bold text-slate-400 px-1">
-                <span>👈 이전 카드</span>
-                <span>다음 카드 👉</span>
-              </div>
+              <div class="h-2"></div>
             </div>
 
             <div id="fcBackFace" class="fc-face fc-back bg-card-back-default text-white shadow-lg p-5 flex flex-col justify-between">
               <div class="flex items-center justify-between">
+                <span id="fcBackBadge" class="text-xs font-black px-3 py-1 rounded-full bg-white/20 text-white">#1</span>
                 <div class="flex items-center gap-1.5">
-                  <span id="fcBackBadge" class="text-xs font-black px-3 py-1 rounded-full bg-white/20 text-white">#1</span>
                   <span id="fcBackStatusBadge" class="hidden text-xs font-black px-2.5 py-1 rounded-full"></span>
+                  <button id="fcBackSpeakExBtn" type="button" class="btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white cursor-pointer">
+                    🔊 예문 듣기
+                  </button>
                 </div>
-                <button id="fcBackSpeakExBtn" type="button" class="btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white cursor-pointer">
-                  🔊 예문 듣기
-                </button>
               </div>
 
-              <div class="text-center my-auto px-1">
-                <p id="fcBackWordPos" class="text-xs sm:text-sm font-bold text-white/85">
-                  altitude (noun)
+              <div class="my-auto text-center px-1">
+                <p id="fcBackWordPos" class="text-xs sm:text-sm font-bold text-white/85">altitude (noun)</p>
+                <p id="fcBackMeaning" class="text-2xl sm:text-3xl font-black text-white mt-1.5 break-keep leading-snug">
+                  고도, 높이
                 </p>
-                <h3 id="fcBackMeaning" class="text-2xl sm:text-3xl font-black text-white mt-1.5 break-keep leading-snug">
-                  고도 / 높이
-                </h3>
               </div>
 
               <div id="fcBackExampleBox" class="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-3.5 text-left space-y-1">
-                <p id="fcBackExampleEn" class="text-xs sm:text-sm font-bold text-white leading-snug">
-                  The small plane slowly gained altitude above the trees.
-                </p>
-                <p id="fcBackExampleKo" class="text-[11px] sm:text-xs font-medium text-white/85 leading-snug">
-                  작은 비행기는 나무들 위로 천천히 고도를 높였다.
-                </p>
+                <p id="fcBackExampleEn" class="text-xs sm:text-sm font-bold text-white leading-snug"></p>
+                <p id="fcBackExampleKo" class="text-[11px] sm:text-xs font-medium text-white/85 leading-snug"></p>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 pt-0.5">
-          <button id="fcWrongBtn" type="button" class="btn-3d bg-gradient-to-r from-rose-500 to-pink-600 text-white font-black text-sm sm:text-base py-3.5 rounded-2xl shadow-md cursor-pointer">
-            ❌ 헷갈려요!
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button id="fcWrongBtn" type="button" class="btn-3d bg-white hover:bg-amber-50 border-2 border-amber-200 text-amber-700 font-black text-sm py-3.5 rounded-2xl shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
+            <span>💪</span>
+            <span>다시 볼래요</span>
           </button>
-          <button id="fcRightBtn" type="button" class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black text-sm sm:text-base py-3.5 rounded-2xl shadow-md cursor-pointer">
-            ⭕ 외웠어요!
+          <button id="fcRightBtn" type="button" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer">
+            <span>⭕</span>
+            <span>외웠어요!</span>
           </button>
         </div>
       </section>
 
-      <!-- 2. 📋 전체 단어장 뷰 -->
-      <section id="view-list" class="view-section hidden space-y-3">
-        <div class="bg-white rounded-2xl p-3 shadow-xs border border-slate-200/70 flex flex-wrap items-center justify-between gap-2">
-          <button id="playAllBtn" type="button" class="btn-3d inline-flex items-center gap-1.5 bg-studio-grad text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-xs cursor-pointer">
+      <!-- 2. 전체 단어장 탭 -->
+      <section id="view-list" class="view-section hidden flex-1 flex flex-col gap-3 py-1">
+        <div class="bg-white rounded-2xl p-2.5 shadow-2xs border border-slate-100 flex items-center justify-between gap-1.5 flex-wrap">
+          <button id="playAllBtn" type="button" class="btn-3d bg-studio-grad text-white text-xs font-extrabold px-3 py-2 rounded-xl shadow-xs flex items-center gap-1 cursor-pointer">
             <span id="playAllIcon">▶️</span>
             <span id="playAllLabel">전체 연속 듣기</span>
           </button>
-
           <div class="flex items-center gap-1.5">
-            <button id="speedToggleBtn" type="button" class="btn-3d bg-purple-50 text-purple-700 border border-purple-100 text-xs font-extrabold px-3 py-2 rounded-xl cursor-pointer">
-              🐢 1.0x
+            <button id="speedToggleBtn" type="button" class="btn-3d bg-[#F3F4F8] text-slate-700 text-xs font-extrabold px-2.5 py-2 rounded-xl cursor-pointer">
+              🐢 0.85x
             </button>
-            <button id="hideMeaningToggleBtn" type="button" class="btn-3d bg-pink-50 text-pink-700 border border-pink-100 text-xs font-extrabold px-3 py-2 rounded-xl cursor-pointer">
+            <button id="hideMeaningToggleBtn" type="button" class="btn-3d bg-[#F3F4F8] text-slate-700 text-xs font-extrabold px-2.5 py-2 rounded-xl cursor-pointer">
               🙈 뜻 가리기
             </button>
           </div>
         </div>
-
-        <div id="wordListContainer" class="space-y-2.5"></div>
+        <div id="wordListContainer" class="space-y-2.5 pb-4"></div>
       </section>
 
-      <!-- 3. 🎯 4지선다 퀴즈 뷰 -->
-      <section id="view-quiz" class="view-section hidden space-y-3.5">
-        <div class="bg-white rounded-2xl px-4 py-3 shadow-xs border border-slate-200/70 flex items-center justify-between">
+      <!-- 3. 4지선다 퀴즈 탭 -->
+      <section id="view-quiz" class="view-section hidden flex-1 flex flex-col justify-between gap-3 py-1">
+        <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 px-1">
+          <span id="quizProgress">문제 1 / 30</span>
           <div class="flex items-center gap-2">
-            <span id="quizProgress" class="text-xs sm:text-sm font-black text-purple-700">문제 1 / 30</span>
-            <span id="quizStreakBadge" class="hidden text-[11px] font-black bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">🔥 0연속</span>
+            <span id="quizStreakBadge" class="hidden text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full">🔥 2연속</span>
+            <span id="quizScore" class="text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full">정답 0개</span>
           </div>
-          <span id="quizScore" class="text-xs font-black bg-purple-50 text-purple-700 px-3 py-1 rounded-full">정답 0개</span>
         </div>
 
         <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 text-center space-y-3">
-          <div class="flex items-center justify-between">
-            <span id="quizDirBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">영어 → 한글</span>
-            <button id="quizSpeakBtn" type="button" class="btn-3d bg-purple-50 text-purple-700 text-xs font-extrabold px-3.5 py-1.5 rounded-full cursor-pointer">
+          <div class="flex items-center justify-center gap-2">
+            <span id="quizDirBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">영어 → 한글</span>
+            <button id="quizSpeakBtn" type="button" class="btn-3d text-xs font-extrabold px-3 py-1 rounded-full bg-purple-50 text-purple-700 cursor-pointer">
               🔊 발음 듣기
             </button>
           </div>
-          <div class="py-4">
-            <h2 id="quizPromptText" class="text-3xl font-black text-slate-900 break-keep">substantial</h2>
-            <p id="quizPromptSub" class="text-xs font-semibold text-slate-400 mt-1.5">알맞은 한글 뜻을 고르세요</p>
-          </div>
+          <h2 id="quizPromptText" class="text-2xl sm:text-3xl font-black text-slate-900 break-words py-1"></h2>
+          <p id="quizPromptSub" class="text-xs font-semibold text-slate-400">알맞은 뜻을 고르세요</p>
         </div>
 
         <div id="quizOptionsGrid" class="grid grid-cols-1 gap-2.5"></div>
       </section>
 
-      <!-- 4. ⚡ 짝맞추기 뷰 -->
-      <section id="view-match" class="view-section hidden space-y-3.5">
-        <div class="bg-white rounded-2xl px-4 py-3 shadow-xs border border-slate-200/70 flex items-center justify-between">
+      <!-- 4. 짝맞추기 탭 -->
+      <section id="view-match" class="view-section hidden flex-1 flex flex-col justify-between gap-3 py-1">
+        <div class="flex items-center justify-between px-1">
           <div>
-            <h2 class="text-sm font-black text-slate-800">⚡ 스피드 짝맞추기 (4쌍)</h2>
-            <p class="text-[11px] font-semibold text-slate-500">영어 단어와 한글 뜻을 차례로 터치하세요!</p>
+            <h2 class="text-sm font-black text-slate-900">⚡ 스피드 짝맞추기</h2>
+            <p class="text-[11px] font-semibold text-slate-500">영어 단어와 한글 뜻을 순서대로 눌러 연결하세요</p>
           </div>
-          <button id="matchNewRoundBtn" type="button" class="btn-3d bg-purple-50 text-purple-700 text-xs font-extrabold px-3 py-2 rounded-xl cursor-pointer">
+          <button id="matchNewRoundBtn" type="button" class="btn-3d bg-white border border-slate-200 text-purple-700 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-2xs cursor-pointer">
             🔄 새 판
           </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-3 my-auto">
           <div id="matchLeftCol" class="space-y-2.5"></div>
           <div id="matchRightCol" class="space-y-2.5"></div>
         </div>
       </section>
 
-      <!-- 5. 🏷️ 품사 맞추기 뷰 -->
-      <section id="view-pos" class="view-section hidden space-y-3.5">
-        <div class="bg-white rounded-2xl px-4 py-3 shadow-xs border border-slate-200/70 flex items-center justify-between">
-          <span id="posProgress" class="text-xs sm:text-sm font-black text-purple-700">품사 1 / 30</span>
-          <span id="posScore" class="text-xs font-black bg-purple-50 text-purple-700 px-3 py-1 rounded-full">정답 0개</span>
+      <!-- 5. 품사 맞추기 탭 -->
+      <section id="view-pos" class="view-section hidden flex-1 flex flex-col justify-between gap-3 py-1">
+        <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 px-1">
+          <span id="posProgress">품사 1 / 30</span>
+          <span id="posScore" class="text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full">정답 0개</span>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 text-center space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">예문 힌트 제외</span>
-            <button id="posSpeakBtn" type="button" class="btn-3d bg-purple-50 text-purple-700 text-xs font-extrabold px-3.5 py-1.5 rounded-full cursor-pointer">
-              🔊 발음 듣기
-            </button>
-          </div>
-          <div class="py-5">
-            <p class="text-xs font-semibold text-slate-400 mb-1.5">이 단어의 품사는 무엇일까요?</p>
-            <h2 id="posWordText" class="text-3xl sm:text-4xl font-black text-slate-900">substantial</h2>
-          </div>
+        <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 text-center space-y-3 my-auto">
+          <span class="inline-block text-[11px] font-black px-3 py-1 rounded-full bg-pink-100 text-pink-700">
+            이 단어의 품사는 무엇일까요?
+          </span>
+          <h2 id="posWordText" class="text-3xl font-black text-slate-900 break-words"></h2>
+          <button id="posSpeakBtn" type="button" class="btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-purple-50 text-purple-700 cursor-pointer">
+            🔊 발음 듣기
+          </button>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" data-pos="n" class="pos-choice-btn btn-3d bg-white border-2 border-slate-200 rounded-2xl p-4 text-center cursor-pointer">
-            <p class="text-base font-black text-indigo-700">명사 (noun)</p>
-            <p class="text-xs font-bold text-slate-400">n</p>
+          <button data-pos="n" class="pos-choice-btn btn-3d bg-white border-2 border-slate-200 rounded-2xl py-4 px-3 font-black text-sm text-slate-800 shadow-xs cursor-pointer">
+            명사 (noun)
           </button>
-          <button type="button" data-pos="v" class="pos-choice-btn btn-3d bg-white border-2 border-slate-200 rounded-2xl p-4 text-center cursor-pointer">
-            <p class="text-base font-black text-rose-600">동사 (verb)</p>
-            <p class="text-xs font-bold text-slate-400">v</p>
+          <button data-pos="v" class="pos-choice-btn btn-3d bg-white border-2 border-slate-200 rounded-2xl py-4 px-3 font-black text-sm text-slate-800 shadow-xs cursor-pointer">
+            동사 (verb)
           </button>
-          <button type="button" data-pos="adj" class="pos-choice-btn btn-3d bg-white border-2 border-slate-200 rounded-2xl p-4 text-center cursor-pointer">
-            <p class="text-base font-black text-amber-600">형용사 (adj)</p>
-            <p class="text-xs font-bold text-slate-400">adjective</p>
+          <button data-pos="adj" class="pos-choice-btn btn-3d bg-white border-2 border-slate-200 rounded-2xl py-4 px-3 font-black text-sm text-slate-800 shadow-xs cursor-pointer">
+            형용사 (adj)
           </button>
-          <button type="button" data-pos="adv" class="pos-choice-btn btn-3d bg-white border-2 border-slate-200 rounded-2xl p-4 text-center cursor-pointer">
-            <p class="text-base font-black text-emerald-600">부사 (adv)</p>
-            <p class="text-xs font-bold text-slate-400">adverb</p>
+          <button data-pos="adv" class="pos-choice-btn btn-3d bg-white border-2 border-slate-200 rounded-2xl py-4 px-3 font-black text-sm text-slate-800 shadow-xs cursor-pointer">
+            부사 (adv)
           </button>
         </div>
       </section>
 
-      <!-- 6. ⌨️ 스펠링 맞추기 뷰 -->
-      <section id="view-spelling" class="view-section hidden space-y-3.5">
-        <div class="bg-white rounded-2xl px-4 py-3 shadow-xs border border-slate-200/70 flex items-center justify-between">
-          <span id="spellProgress" class="text-xs sm:text-sm font-black text-purple-700">스펠링 1 / 30</span>
-          <span id="spellScore" class="text-xs font-black bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full">정답 0개</span>
+      <!-- 6. 스펠링 맞추기 탭 -->
+      <section id="view-spelling" class="view-section hidden flex-1 flex flex-col justify-between gap-3 py-1">
+        <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 px-1">
+          <span id="spellProgress">스펠링 1 / 30</span>
+          <span id="spellScore" class="text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full">정답 0개</span>
         </div>
 
-        <div id="spellCardBox" class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 text-center space-y-4">
-          <div class="flex items-center justify-between">
-            <span id="spellPosBadge" class="text-xs font-black px-3 py-1 rounded-full bg-purple-100 text-purple-700">adj</span>
-            <button id="spellSpeakBtn" type="button" class="btn-3d bg-purple-50 text-purple-700 text-xs font-extrabold px-3.5 py-1.5 rounded-full cursor-pointer">
-              🔊 발음 듣기
+        <div id="spellCardBox" class="bg-white rounded-3xl p-5 shadow-md border border-slate-100 text-center space-y-3 my-auto">
+          <div class="flex items-center justify-center gap-2">
+            <span id="spellPosBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">noun</span>
+            <button id="spellSpeakBtn" type="button" class="btn-3d text-xs font-extrabold px-3 py-1 rounded-full bg-purple-50 text-purple-700 cursor-pointer">
+              🔊 발음 힌트
+            </button>
+            <button id="spellHintBtn" type="button" class="btn-3d text-xs font-extrabold px-3 py-1 rounded-full bg-amber-50 text-amber-700 cursor-pointer">
+              💡 글자 힌트
             </button>
           </div>
-
-          <div class="py-1">
-            <p class="text-xs font-semibold text-slate-400 mb-1">한글 뜻과 발음을 듣고 영어 스펠링을 입력하세요</p>
-            <h2 id="spellMeaningText" class="text-2xl font-black text-slate-900 break-keep">(중요성이) 상당한</h2>
-            <p id="spellHintMask" class="mt-2.5 text-sm font-mono font-extrabold tracking-widest text-purple-700 bg-purple-50 inline-block px-4 py-1.5 rounded-xl">
-              _ _ _ _ _ _ _ _ _ _ _ (11글자)
-            </p>
-          </div>
-
-          <form id="spellForm" class="space-y-3">
-            <input
-              id="spellInput"
-              type="text"
-              autocomplete="off"
-              autocorrect="off"
-              autocapitalize="off"
-              spellcheck="false"
-              placeholder="영어 스펠링 입력..."
-              class="w-full text-center text-lg font-black tracking-wide border-2 border-purple-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-purple-500 bg-slate-50/70"
-            />
-            <div class="grid grid-cols-2 gap-2.5">
-              <button id="spellHintBtn" type="button" class="btn-3d bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm py-3 rounded-2xl cursor-pointer">
-                💡 글자 힌트
-              </button>
-              <button type="submit" class="btn-3d bg-studio-grad text-white font-black text-xs sm:text-sm py-3 rounded-2xl shadow-sm cursor-pointer">
-                ✅ 정답 확인
-              </button>
-            </div>
-          </form>
+          <h2 id="spellMeaningText" class="text-2xl font-black text-slate-900 break-keep"></h2>
+          <p id="spellHintMask" class="font-mono text-base sm:text-lg font-extrabold tracking-widest text-purple-600 bg-[#F3F4F8] py-2.5 px-3 rounded-2xl break-all"></p>
         </div>
+
+        <form id="spellForm" class="space-y-2.5">
+          <input id="spellInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="영어 스펠링을 입력하세요" class="w-full bg-white border-2 border-purple-200 focus:border-purple-500 focus:outline-none rounded-2xl px-4 py-3.5 text-base font-extrabold text-slate-900 text-center shadow-xs" />
+          <button type="submit" class="btn-3d w-full bg-studio-grad text-white font-black text-sm py-3.5 rounded-2xl shadow-md cursor-pointer">
+            정답 확인하기 ✨
+          </button>
+        </form>
       </section>
 
-      <!-- 7. 📖 AI 스토리 & 영작 뷰 -->
-      <section id="view-story" class="view-section hidden space-y-3.5">
-        <div class="bg-white rounded-3xl p-5 shadow-md border border-slate-100 space-y-3">
+      <!-- 7. AI 스토리 & 영작 탭 -->
+      <section id="view-story" class="view-section hidden flex-1 flex flex-col gap-3 py-1 pb-4">
+        <div class="bg-card-back-default text-white rounded-3xl p-5 shadow-md space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-black text-slate-900">📖 오늘의 AI 미니 스토리</h2>
-              <p class="text-[11px] font-semibold text-slate-500">강조된 단어를 터치하면 발음을 들을 수 있어요!</p>
-            </div>
+            <span id="storyTitleEl" class="text-xs font-black bg-white/20 px-3 py-1 rounded-full">Emma's Adventure Story</span>
             <div class="flex items-center gap-1.5">
-              <button id="toggleStoryKoBtn" type="button" class="btn-3d bg-purple-50 text-purple-700 text-xs font-extrabold px-2.5 py-2 rounded-xl cursor-pointer">
-                🇰🇷 해석
+              <button id="speakStoryBtn" type="button" class="btn-3d bg-white/20 hover:bg-white/30 text-xs font-extrabold px-2.5 py-1 rounded-xl cursor-pointer">
+                🔊 읽기
               </button>
-              <button id="newStoryBtn" type="button" class="btn-3d bg-studio-grad text-white text-xs font-extrabold px-3 py-2 rounded-xl cursor-pointer">
-                ✨ 새 이야기
+              <button id="toggleStoryKoBtn" type="button" class="btn-3d bg-white/20 hover:bg-white/30 text-xs font-extrabold px-2.5 py-1 rounded-xl cursor-pointer">
+                한글
+              </button>
+              <button id="newStoryBtn" type="button" class="btn-3d bg-white text-purple-700 text-xs font-extrabold px-2.5 py-1 rounded-xl cursor-pointer">
+                🔄 새 스토리
               </button>
             </div>
           </div>
-
-          <div class="bg-card-back-default text-white rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h3 id="storyTitleEl" class="text-sm font-black text-white">Emma's Wilderness Adventure</h3>
-              <button id="speakStoryBtn" type="button" class="bg-white/20 hover:bg-white/30 text-white text-xs font-extrabold px-3 py-1 rounded-full cursor-pointer">
-                🔊 전체 듣기
-              </button>
-            </div>
-            <p id="storyBodyEn" class="text-xs sm:text-sm font-semibold leading-relaxed text-white"></p>
-            <p id="storyBodyKo" class="text-xs font-medium leading-relaxed text-white/90 pt-2 border-t border-white/20"></p>
-          </div>
+          <p id="storyBodyEn" class="text-sm sm:text-base font-bold leading-relaxed text-white"></p>
+          <p id="storyBodyKo" class="text-xs font-medium leading-relaxed text-white/85 border-t border-white/20 pt-2.5"></p>
         </div>
 
-        <div class="bg-white rounded-3xl p-5 shadow-md border border-slate-100 space-y-3">
-          <h3 class="text-base font-black text-slate-900">✍️ Emma의 한 줄 영작 연습</h3>
-          <select id="writingWordSelect" class="w-full bg-purple-50 border border-purple-100 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-slate-800 focus:outline-none"></select>
-          <textarea id="writingInput" rows="2" placeholder="선택한 단어를 넣어서 영어 문장을 작성해 보세요!" class="w-full border-2 border-slate-200 rounded-2xl p-3 text-sm font-semibold focus:outline-none focus:border-purple-400"></textarea>
-          <button id="checkWritingBtn" type="button" class="btn-3d w-full bg-studio-grad text-white font-black text-sm py-3.5 rounded-2xl shadow-sm cursor-pointer">
-            💌 AI 피드백 확인하기
+        <div class="bg-white rounded-3xl p-4 shadow-xs border border-slate-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-slate-900">✍️ 나만의 영어 문장 만들기</h3>
+            <span class="text-[11px] font-bold text-purple-600">AI 코치</span>
+          </div>
+          <select id="writingWordSelect" class="w-full bg-[#F3F4F8] border border-slate-200 rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-extrabold text-slate-800"></select>
+          <textarea id="writingInput" rows="2" placeholder="선택한 단어를 넣어서 영어 문장을 써 보세요!" class="w-full bg-[#F3F4F8] border border-slate-200 rounded-2xl p-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-purple-400"></textarea>
+          <button id="checkWritingBtn" type="button" class="btn-3d w-full bg-studio-grad text-white font-extrabold text-xs sm:text-sm py-3 rounded-2xl shadow-xs cursor-pointer">
+            문장 피드백 받기 💌
           </button>
-          <div id="writingFeedbackBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs sm:text-sm font-bold text-emerald-900 leading-relaxed"></div>
+          <div id="writingFeedbackBox" class="hidden bg-purple-50 border border-purple-100 rounded-2xl p-3 text-xs font-bold text-purple-900 leading-relaxed"></div>
         </div>
       </section>
 
-      <!-- 8. 🏆 결과 화면 -->
-      <section id="view-result" class="view-section hidden">
-        <div class="bg-white rounded-3xl p-7 shadow-lg border border-slate-100 text-center space-y-4">
-          <div class="text-5xl">🏆</div>
-          <h2 id="resultTitle" class="text-2xl font-black text-slate-900">Emma, 정말 대단해!!</h2>
-          <p id="resultSummaryText" class="text-sm font-bold text-slate-600">총 30문제 중 30개 정답!</p>
-          <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
-            <button id="resultRetryBtn" type="button" class="btn-3d bg-studio-grad text-white font-black text-sm px-6 py-3.5 rounded-2xl cursor-pointer">
-              🔄 다시 도전하기
-            </button>
-            <button id="resultGoFlashBtn" type="button" class="btn-3d bg-slate-100 text-slate-700 font-extrabold text-sm px-6 py-3.5 rounded-2xl cursor-pointer">
-              🃏 플래시카드로
-            </button>
-          </div>
+      <!-- 결과 화면 -->
+      <section id="view-result" class="view-section hidden flex-1 flex flex-col items-center justify-center text-center bg-white rounded-3xl p-6 shadow-md my-2 space-y-4">
+        <div class="text-5xl">🏆</div>
+        <div class="space-y-1">
+          <h2 id="resultTitle" class="text-xl font-black text-slate-900">정말 잘했어요, Emma!</h2>
+          <p id="resultSummaryText" class="text-sm font-bold text-purple-600"></p>
+        </div>
+        <div class="flex flex-col w-full gap-2.5 pt-2">
+          <button id="resultRetryBtn" type="button" class="btn-3d w-full bg-studio-grad text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-md cursor-pointer">
+            다시 도전하기 🔄
+          </button>
+          <button id="resultGoFlashBtn" type="button" class="btn-3d w-full bg-[#F3F4F8] text-slate-700 font-extrabold text-sm py-3 rounded-2xl cursor-pointer">
+            플래시카드로 돌아가기 🃏
+          </button>
         </div>
       </section>
-
     </main>
   </div>
 
-  <!-- + 단어 추가 / 단어장 관리 모달 -->
-  <div id="addWordsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
-    <div class="bg-white w-full max-w-md max-h-[88vh] overflow-y-auto rounded-3xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-slate-900">➕ 새 단어장 만들기 / 단어 추가</h3>
-        <button id="closeAddModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-black text-sm flex items-center justify-center cursor-pointer">
-          ✕
-        </button>
+  <!-- ===================================================================== -->
+  <!-- 삭제 확인 모달 -->
+  <!-- ===================================================================== -->
+  <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[360px] rounded-3xl p-5 shadow-2xl space-y-4 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 text-2xl flex items-center justify-center mx-auto">🗑️</div>
+      <div class="space-y-1">
+        <h3 class="text-base font-black text-slate-900">단어장 목록을 삭제할까요?</h3>
+        <p id="deleteTargetName" class="text-xs sm:text-sm font-extrabold text-rose-600 break-words"></p>
+        <p class="text-[11px] font-medium text-slate-500 pt-0.5">삭제된 목록은 실시간 동기화로 다른 기기에서도 반영됩니다.</p>
       </div>
-
-      <div class="space-y-1.5">
-        <label for="saveTargetSelect" class="block text-xs font-extrabold text-slate-700">저장 대상 선택</label>
-        <select id="saveTargetSelect" class="w-full border-2 border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-extrabold text-slate-800 bg-slate-50 focus:outline-none focus:border-emerald-500">
-          <option value="__new__">✨ 새 단어장 만들기</option>
-        </select>
-      </div>
-
-      <div id="newSetNameGroup" class="space-y-1.5">
-        <label for="newSetNameInput" class="block text-xs font-extrabold text-slate-700">새 단어장 이름</label>
-        <input id="newSetNameInput" type="text" placeholder="예: 쉬운 단어, HATCHET 4, 필수 영단어" class="w-full border-2 border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500" />
-      </div>
-
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between">
-          <label for="pasteWordsArea" class="block text-xs font-extrabold text-slate-700">영어 단어 입력 (한 줄 또는 쉼표 구분)</label>
-          <button id="clearPasteBtn" type="button" class="text-xs font-bold text-slate-400 hover:text-slate-600 cursor-pointer">지우기</button>
-        </div>
-        <textarea
-          id="pasteWordsArea"
-          rows="5"
-          placeholder="영어 단어만 입력해도 AI가 뜻·품사·예문·해석을 자동으로 찾아 채워줍니다!&#10;apple&#10;school&#10;courage&#10;또는 'apple - 사과' 형식도 가능"
-          class="w-full border-2 border-slate-200 rounded-2xl p-3 text-xs sm:text-sm font-semibold focus:outline-none focus:border-emerald-500"
-        ></textarea>
-      </div>
-
-      <div class="grid grid-cols-1 gap-2">
-        <button id="autoFillBtn" type="button" class="btn-3d w-full bg-[#10B981] hover:bg-[#059669] disabled:opacity-60 text-white font-black text-sm py-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2 cursor-pointer">
-          <span id="autoFillSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-          <span id="autoFillBtnText">✨ AI로 뜻 · 품사 · 예문 자동 채우기</span>
-        </button>
-      </div>
-
-      <div id="draftSection" class="hidden space-y-2.5 pt-2 border-t border-slate-100">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-black text-emerald-700">자동 생성 결과 (터치하여 수정 가능)</span>
-          <span id="draftCountBadge" class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">0개</span>
-        </div>
-        <div id="draftListContainer" class="space-y-2 max-h-60 overflow-y-auto"></div>
-        <button id="saveNewSetBtn" type="button" class="btn-3d w-full bg-studio-grad text-white font-black text-sm py-3.5 rounded-2xl shadow-md cursor-pointer">
-          💾 단어장에 저장하고 바로 학습하기
-        </button>
-      </div>
-
-      <div class="pt-2 border-t border-slate-100 space-y-2">
-        <div class="flex items-center justify-between">
-          <p class="text-xs font-black text-slate-600">등록된 단어장 목록 관리</p>
-          <button id="modalResetDefaultBtn" type="button" class="text-[11px] font-extrabold text-purple-700 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-xl cursor-pointer">
-            🔄 기본 단어장 복원
-          </button>
-        </div>
-        <div id="manageSetsList" class="divide-y divide-slate-100"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 🔗 공유 모달 -->
-  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
-    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-slate-900">🔗 단어장 앱 바로 공유하기</h3>
-        <button id="closeShareModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-black text-sm flex items-center justify-center cursor-pointer">
-          ✕
-        </button>
-      </div>
-      <p class="text-xs font-semibold text-slate-500 leading-relaxed">
-        Firebase 실시간 연동이 활성화되어 있어 같은 주소로 열면 자동 공유됩니다. 아래로 링크를 복사하거나 `.html` 파일로 전송할 수도 있습니다.
-      </p>
-      <div class="space-y-2.5">
-        <button id="copyDataLinkBtn" type="button" class="btn-3d w-full bg-studio-grad text-white font-black text-sm py-3.5 rounded-2xl shadow-sm cursor-pointer">
-          📋 공유 링크 복사하기
-        </button>
-        <button id="shareHtmlFileBtn" type="button" class="btn-3d w-full bg-[#10B981] hover:bg-[#059669] text-white font-black text-sm py-3.5 rounded-2xl shadow-sm cursor-pointer">
-          📤 파일로 바로 보내기 / 저장 (.html)
-        </button>
-      </div>
-      <div id="shareLinkBox" class="hidden bg-purple-50 border border-purple-200 rounded-2xl p-3 space-y-1.5">
-        <p class="text-[11px] font-extrabold text-purple-800">✅ 복사 완료! 받는 분 폰의 Safari 주소창에 붙여넣으세요:</p>
-        <textarea id="shareLinkText" readonly rows="2" class="w-full text-[10px] font-mono bg-white border border-purple-100 rounded-xl p-2 text-slate-600"></textarea>
-      </div>
-    </div>
-  </div>
-
-  <!-- 커스텀 인앱 삭제 확인 모달 -->
-  <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center space-y-4">
-      <div class="text-3xl">🗑️</div>
-      <div class="space-y-1.5">
-        <h3 class="text-base font-black text-slate-900">이 단어장 목록을 삭제할까요?</h3>
-        <p id="deleteTargetName" class="text-xs font-extrabold text-rose-600 break-words px-2"></p>
-      </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <button id="cancelDeleteModalBtn" type="button" class="btn-3d bg-slate-100 text-slate-700 font-extrabold text-xs py-3 rounded-2xl cursor-pointer">
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button id="cancelDeleteModalBtn" type="button" class="btn-3d bg-[#F3F4F8] text-slate-700 font-extrabold text-xs sm:text-sm py-3 rounded-2xl cursor-pointer">
           취소
         </button>
-        <button id="confirmDeleteModalBtn" type="button" class="btn-3d bg-rose-600 text-white font-black text-xs py-3 rounded-2xl cursor-pointer">
+        <button id="confirmDeleteModalBtn" type="button" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs sm:text-sm py-3 rounded-2xl shadow-sm cursor-pointer">
           삭제하기
         </button>
       </div>
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- 공유 모달 -->
+  <!-- ===================================================================== -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[440px] rounded-t-[28px] sm:rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-black text-slate-900">🔗 단어장 공유 및 내보내기</h3>
+          <p class="text-[11px] font-semibold text-slate-500">현재 단어장 데이터가 포함된 앱을 공유하거나 저장하세요</p>
+        </div>
+        <button id="closeShareModalBtn" type="button" class="w-8 h-8 rounded-full bg-[#F3F4F8] text-slate-600 font-black text-sm flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <button id="copyDataLinkBtn" type="button" class="btn-3d w-full bg-studio-grad text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 cursor-pointer">
+          <span>📋</span>
+          <span>단어장 포함 공유 링크 복사</span>
+        </button>
+
+        <button id="shareHtmlFileBtn" type="button" class="btn-3d w-full bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+          <span>📤</span>
+          <span>HTML 파일로 공유 / 저장하기</span>
+        </button>
+      </div>
+
+      <div id="shareLinkBox" class="hidden space-y-1.5 bg-[#F3F4F8] p-3 rounded-2xl">
+        <p class="text-[11px] font-extrabold text-purple-700">아래 링크를 복사해 Safari나 메시지에 붙여넣으세요:</p>
+        <textarea id="shareLinkText" rows="3" readonly class="w-full bg-white border border-slate-200 rounded-xl p-2 text-[11px] font-mono text-slate-700"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 단어 추가 및 단어장 관리 모달 -->
+  <!-- ===================================================================== -->
+  <div id="addWordsModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[440px] max-h-[90vh] rounded-t-[28px] sm:rounded-3xl p-5 shadow-2xl flex flex-col gap-3.5 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-black text-slate-900">＋ 새 단어 추가 & 단어장 관리</h3>
+          <p class="text-[11px] font-semibold text-slate-500">영어 단어만 적어도 AI가 실제 뜻·품사·예문을 채워줍니다</p>
+        </div>
+        <button id="closeAddModalBtn" type="button" class="w-8 h-8 rounded-full bg-[#F3F4F8] text-slate-600 font-black text-sm flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="text-xs font-extrabold text-slate-700">저장 위치 선택</label>
+        <select id="saveTargetSelect" class="w-full bg-[#F3F4F8] border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-extrabold text-slate-800"></select>
+      </div>
+
+      <div id="newSetNameGroup" class="space-y-1.5">
+        <label class="text-xs font-extrabold text-slate-700">새 단어장 이름</label>
+        <input id="newSetNameInput" type="text" placeholder="예: HATCHET 4, 12월 학교 단어" class="w-full bg-[#F3F4F8] border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:border-purple-400" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-extrabold text-slate-700">단어 붙여넣기 (한 줄에 한 단어 또는 쉼표 구분)</label>
+          <button id="clearPasteBtn" type="button" class="text-[11px] font-bold text-rose-500 cursor-pointer">지우기</button>
+        </div>
+        <textarea id="pasteWordsArea" rows="4" placeholder="예시:&#10;glacier&#10;reluctant&#10;vanish&#10;또는 apple, school, book" class="w-full bg-[#F3F4F8] border border-slate-200 rounded-2xl p-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-purple-400"></textarea>
+      </div>
+
+      <button id="autoFillBtn" type="button" class="btn-3d w-full bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 font-extrabold text-xs sm:text-sm py-3 rounded-2xl flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
+        <span id="autoFillSpinner" class="hidden w-4 h-4 border-2 border-purple-600 border-t-transparent rounded-full animate-spin"></span>
+        <span id="autoFillBtnText">✨ AI로 뜻 · 품사 · 예문 자동 채우기</span>
+      </button>
+
+      <div id="draftSection" class="hidden space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-slate-700">미리보기 및 수정</span>
+          <span id="draftCountBadge" class="text-[11px] font-black bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">0개</span>
+        </div>
+        <div id="draftListContainer" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+      </div>
+
+      <button id="saveNewSetBtn" type="button" class="btn-3d w-full bg-studio-grad text-white font-black text-sm py-3.5 rounded-2xl shadow-md cursor-pointer">
+        단어장에 저장하기 🎉
+      </button>
+
+      <div class="border-t border-slate-100 pt-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-slate-500">기존 단어장 목록 관리</span>
+          <button id="modalResetDefaultBtn" type="button" class="text-[11px] font-extrabold text-purple-600 cursor-pointer">기본 단어장 복원</button>
+        </div>
+        <div id="manageSetsList" class="divide-y divide-slate-100 max-h-36 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
-    // 1. HATCHET 3 전체 30단어 & 핵심 15단어 데이터
+    // 1. 기본 내장 단어장: HATCHET 3 (30단어)
     // =========================================================================
     const HATCHET_3_WORDS = [
-      { id: 1, word: "altitude", pos: "noun", meaning: "고도 / 높이", core: true, example: "The small plane slowly gained altitude above the trees.", exampleKo: "작은 비행기는 나무들 위로 천천히 고도를 높였다." },
-      { id: 2, word: "apparent", pos: "adj", meaning: "분명한 / 명백한", core: false, example: "It soon became apparent that no one else was in the cabin.", exampleKo: "조종석에 다른 사람이 없다는 것이 곧 분명해졌다." },
-      { id: 3, word: "bank", pos: "verb", meaning: "(비행기가) 한쪽으로 기울다", core: false, example: "The aircraft began to bank sharply to the left.", exampleKo: "비행기가 왼쪽으로 급격히 기울기 시작했다." },
-      { id: 4, word: "blurred", pos: "adj", meaning: "흐릿해진 / 희미한", core: false, example: "The trees outside the window became a green blurred streak.", exampleKo: "창밖의 나무들이 초록색의 흐릿한 줄무늬가 되었다." },
-      { id: 5, word: "clearing", pos: "noun", meaning: "숲속의 빈터 / 개간지", core: true, example: "He looked desperately for an open clearing to land the plane.", exampleKo: "그는 비행기를 착륙시킬 탁 트인 숲속 빈터를 필사적으로 찾았다." },
-      { id: 6, word: "cockpit", pos: "noun", meaning: "조종석", core: true, example: "Silence filled the cockpit after the engine stopped roaring.", exampleKo: "엔진의 굉음이 멈춘 뒤 조종석에는 정적이 흘렀다." },
-      { id: 7, word: "consume", pos: "verb", meaning: "집어삼키다 / 소모하다", core: false, example: "Fear threatened to consume his thoughts during the fall.", exampleKo: "추락하는 동안 두려움이 그의 생각을 집어삼킬 듯했다." },
-      { id: 8, word: "desperately", pos: "adv", meaning: "필사적으로 / 절망적으로", core: true, example: "Brian gripped the control wheel desperately with both hands.", exampleKo: "브라이언은 양손으로 조종간을 필사적으로 꽉 잡았다." },
-      { id: 9, word: "dramatically", pos: "adv", meaning: "극적으로 / 급격하게", core: false, example: "The speed of the plane dropped dramatically near the lake.", exampleKo: "호수 근처에서 비행기의 속도가 급격하게 떨어졌다." },
-      { id: 10, word: "engine", pos: "noun", meaning: "엔진 / 기관", core: false, example: "The single engine coughed once and went completely dead.", exampleKo: "단일 엔진이 한 번 쿨럭거리더니 완전히 멈춰 버렸다." },
-      { id: 11, word: "frantically", pos: "adv", meaning: "미친 듯이 / 필사적으로", core: true, example: "He searched frantically for the radio microphone.", exampleKo: "그는 무전기 마이크를 미친 듯이 찾았다." },
-      { id: 12, word: "glimpse", pos: "noun", meaning: "언뜻 봄 / 잠깐 스침", core: true, example: "He caught a quick glimpse of blue water ahead.", exampleKo: "그는 앞쪽에 펼쳐진 푸른 물을 언뜻 보았다." },
-      { id: 13, word: "horizon", pos: "noun", meaning: "지평선 / 수평선", core: true, example: "The nose of the plane dipped below the distant horizon.", exampleKo: "비행기의 기수가 먼 지평선 아래로 내려앉았다." },
-      { id: 14, word: "impact", pos: "noun", meaning: "충돌 / 충격", core: true, example: "He braced himself for the heavy impact with the water.", exampleKo: "그는 수면과의 강한 충격에 대비해 몸을 단단히 고정했다." },
-      { id: 15, word: "initial", pos: "adj", meaning: "처음의 / 초기의", core: false, example: "After the initial shock, he forced himself to stay calm.", exampleKo: "처음의 충격이 지난 후 그는 억지로 침착함을 유지했다." },
-      { id: 16, word: "jolt", pos: "noun", meaning: "갑작스러운 충격 / 흔들림", core: false, example: "A sudden jolt threw him forward against the seat belt.", exampleKo: "갑작스러운 충격으로 그가 안전벨트 쪽으로 앞으로 쏠렸다." },
-      { id: 17, word: "massive", pos: "adj", meaning: "거대한 / 엄청난", core: true, example: "A massive wall of pine trees rushed toward the windshield.", exampleKo: "거대한 소나무 숲의 벽이 앞유리를 향해 돌진해 왔다." },
-      { id: 18, word: "momentum", pos: "noun", meaning: "탄력 / 추진력 / 가속도", core: true, example: "The plane carried enough momentum to glide over the shore.", exampleKo: "비행기는 해안 위로 활공할 만큼 충분한 추진력을 유지했다." },
-      { id: 19, word: "panic", pos: "noun", meaning: "공황 / 극심한 공포", core: true, example: "He fought back rising panic so he could think clearly.", exampleKo: "그는 명확하게 생각하기 위해 치밀어 오르는 공포를 억눌렀다." },
-      { id: 20, word: "parallel", pos: "adj", meaning: "평행의 / 나란한", core: false, example: "He tried to keep the wings parallel to the ground.", exampleKo: "그는 날개를 지면과 평행하게 유지하려고 애썼다." },
-      { id: 21, word: "pitch", pos: "verb", meaning: "기울다 / 곤두박질치다", core: false, example: "The aircraft began to pitch downward toward the forest.", exampleKo: "비행기가 숲을 향해 아래쪽으로 기울기 시작했다." },
-      { id: 22, word: "plummet", pos: "verb", meaning: "수직으로 떨어지다 / 급락하다", core: true, example: "Without power, the plane started to plummet rapidly.", exampleKo: "동력이 끊기자 비행기는 빠르게 급락하기 시작했다." },
-      { id: 23, word: "propeller", pos: "noun", meaning: "프로펠러", core: false, example: "The spinning propeller slowed to a complete stop.", exampleKo: "회전하던 프로펠러가 느려지더니 완전히 멈췄다." },
-      { id: 24, word: "register", pos: "verb", meaning: "(머릿속에) 인식되다 / 기록하다", core: false, example: "The danger took a few seconds to register in his mind.", exampleKo: "위험이 그의 머릿속에 인식되기까지 몇 초가 걸렸다." },
-      { id: 25, word: "searing", pos: "adj", meaning: "타는 듯이 뜨거운 / 강렬한", core: true, example: "A searing pain shot through his chest and shoulder.", exampleKo: "타는 듯한 통증이 그의 가슴과 어깨를 관통했다." },
-      { id: 26, word: "shatter", pos: "verb", meaning: "산산조각 나다 / 부서지다", core: false, example: "Tree branches struck the glass and made it shatter.", exampleKo: "나뭇가지들이 유리를 강타해 산산조각 냈다." },
-      { id: 27, word: "spiraling", pos: "adj", meaning: "나선형으로 떨어지는 / 소용돌이치는", core: false, example: "He struggled to control the spiraling descent of the plane.", exampleKo: "그는 나선형으로 하강하는 비행기를 제어하려고 안간힘을 썼다." },
-      { id: 28, word: "substantial", pos: "adj", meaning: "(중요성·양이) 상당한", core: true, example: "He caught a substantial amount of fish for dinner.", exampleKo: "그는 저녁 식사로 상당한 양의 물고기를 잡았다." },
-      { id: 29, word: "surge", pos: "noun", meaning: "급증 / 밀려듦", core: false, example: "A sudden surge of cold water rushed into the cabin.", exampleKo: "차가운 물이 갑자기 밀려들어 조종석 안을 채웠다." },
-      { id: 30, word: "visualize", pos: "verb", meaning: "마음속에 그리다 / 시각화하다", core: true, example: "He tried to visualize a safe landing spot on the lake.", exampleKo: "그는 호수 위의 안전한 착륙 지점을 마음속에 그려 보려 했다." }
+      { id: 1, word: "altitude", pos: "noun", meaning: "고도, 높이", core: true, example: "The plane climbed to a safe altitude above the clouds.", exampleKo: "비행기는 구름 위의 안전한 고도까지 상승했다." },
+      { id: 2, word: "glimpse", pos: "noun", meaning: "흘끗 봄, 언뜻 봄", core: true, example: "We caught a brief glimpse of a deer in the woods.", exampleKo: "우리는 숲속에서 사슴을 언뜻 보았다." },
+      { id: 3, word: "horizon", pos: "noun", meaning: "수평선, 지평선", core: true, example: "The sun slowly sank below the distant horizon.", exampleKo: "태양이 먼 수평선 아래로 천천히 가라앉았다." },
+      { id: 4, word: "momentum", pos: "noun", meaning: "추진력, 탄력, 기세", core: true, example: "The heavy raft gained momentum as it rode the current.", exampleKo: "무거운 뗏목은 물살을 타면서 추진력을 얻었다." },
+      { id: 5, word: "substantial", pos: "adj", meaning: "상당한, 튼튼한, 실질적인", core: true, example: "He gathered a substantial pile of dry firewood before dusk.", exampleKo: "그는 해지기 전에 상당한 양의 마른 장작을 모았다." },
+      { id: 6, word: "stabilize", pos: "verb", meaning: "안정시키다, 고정하다", core: true, example: "Brian used two stones to stabilize his camp stove.", exampleKo: "브라이언은 캠프 스토브를 고정하기 위해 돌 두 개를 썼다." },
+      { id: 7, word: "deteriorate", pos: "verb", meaning: "악화되다, 나빠지다", core: true, example: "The weather began to deteriorate as dark storm clouds gathered.", exampleKo: "검은 폭풍구름이 몰려오자 날씨가 악화되기 시작했다." },
+      { id: 8, word: "pivotal", pos: "adj", meaning: "중추적인, 아주 중요한", core: true, example: "Finding dry kindling was a pivotal moment in his survival.", exampleKo: "마른 불쏘시개를 찾은 것은 그의 생존에서 아주 중요한 순간이었다." },
+      { id: 9, word: "meticulous", pos: "adj", meaning: "꼼꼼한, 세심한", core: true, example: "She kept a meticulous record of every clue she found.", exampleKo: "그녀는 자신이 찾은 모든 단서를 꼼꼼하게 기록했다." },
+      { id: 10, word: "resilient", pos: "adj", meaning: "회복력 있는, 꿋꿋한", core: true, example: "Resilient hikers stay calm even when plans suddenly change.", exampleKo: "회복력 있는 등산객들은 계획이 갑자기 바뀌어도 침착함을 유지한다." },
+      { id: 11, word: "fluctuate", pos: "verb", meaning: "오르내리다, 변동하다", core: false, example: "Temperatures in the wilderness can fluctuate sharply at night.", exampleKo: "야생의 기온은 밤에 급격하게 오르내릴 수 있다." },
+      { id: 12, word: "conserve", pos: "verb", meaning: "아끼다, 보존하다", core: false, example: "You must conserve your energy during a long trek.", exampleKo: "긴 트레킹 중에는 에너지를 아껴 써야 한다." },
+      { id: 13, word: "imminent", pos: "adj", meaning: "임박한, 곧 닥칠", core: false, example: "The chilly wind signaled that rain was imminent.", exampleKo: "쌀쌀한 바람은 비가 곧 내릴 것임을 알렸다." },
+      { id: 14, word: "perseverance", pos: "noun", meaning: "인내심, 끈기", core: false, example: "Perseverance helped him solve the tricky puzzle.", exampleKo: "끈기 덕분에 그는 까다로운 퍼즐을 풀 수 있었다." },
+      { id: 15, word: "vigilant", pos: "adj", meaning: "방심하지 않는, 경계하는", core: false, example: "Stay vigilant around wild animals near the campsite.", exampleKo: "캠핑장 근처 야생 동물 주변에서는 항상 경계해야 한다." },
+      { id: 16, word: "navigate", pos: "verb", meaning: "길을 찾다, 항해하다", core: false, example: "The stars helped them navigate through the quiet night.", exampleKo: "별들이 그들이 고요한 밤에 길을 찾는 데 도움이 되었다." },
+      { id: 17, word: "deplete", pos: "verb", meaning: "고갈시키다, 크게 줄이다", core: false, example: "Skipping breakfast can quickly deplete your morning energy.", exampleKo: "아침을 거르면 아침 에너지가 빠르게 고갈될 수 있다." },
+      { id: 18, word: "expedition", pos: "noun", meaning: "탐험, 원정", core: false, example: "The scientists packed warm gear for their northern expedition.", exampleKo: "과학자들은 북쪽 탐험을 위해 따뜻한 장비를 챙겼다." },
+      { id: 19, word: "vulnerable", pos: "adj", meaning: "취약한, 상처받기 쉬운", core: false, example: "Young seedlings are vulnerable to strong spring winds.", exampleKo: "어린 묘목은 강한 봄바람에 취약하다." },
+      { id: 20, word: "reconcile", pos: "verb", meaning: "화해시키다, 조화시키다", core: false, example: "They talked things through and reconciled after the argument.", exampleKo: "그들은 대화를 통해 마음을 풀고 다툼 뒤에 화해했다." },
+      { id: 21, word: "inevitable", pos: "adj", meaning: "불가피한, 피할 수 없는", core: false, example: "Mistakes are an inevitable part of learning anything new.", exampleKo: "실수는 새로운 것을 배울 때 피할 수 없는 과정이다." },
+      { id: 22, word: "fathom", pos: "verb", meaning: "이해하다, 헤아리다", core: false, example: "At first Emma could barely fathom how deep the lake was.", exampleKo: "처음에 Emma는 그 호수가 얼마나 깊은지 도무지 가늠할 수 없었다." },
+      { id: 23, word: "treacherous", pos: "adj", meaning: "위험한, 믿을 수 없는", core: false, example: "Wet rocks along the riverbanks can be treacherous.", exampleKo: "강둑을 따라 난 젖은 바위는 위험할 수 있다." },
+      { id: 24, word: "replenish", pos: "verb", meaning: "보충하다, 다시 채우다", core: false, example: "We stopped by the spring to replenish our water bottles.", exampleKo: "우리는 물병을 다시 채우기 위해 샘물 옆에 멈췄다." },
+      { id: 25, word: "adverse", pos: "adj", meaning: "불리한, 역경의", core: false, example: "The pilot landed safely despite adverse wind conditions.", exampleKo: "조종사는 불리한 바람 조건에도 안전하게 착륙했다." },
+      { id: 26, word: "elusive", pos: "adj", meaning: "붙잡기 힘든, 찾기 어려운", core: false, example: "A clear answer remained elusive until they checked the map.", exampleKo: "지도를 확인하기 전까지 명확한 답은 잡히지 않았다." },
+      { id: 27, word: "fortify", pos: "verb", meaning: "강화하다, 튼튼히 하다", core: false, example: "A warm breakfast helps fortify your body for a busy day.", exampleKo: "따뜻한 아침 식사는 바쁜 하루를 위해 몸을 튼튼하게 해 준다." },
+      { id: 28, word: "paradox", pos: "noun", meaning: "역설, 모순되는 말", core: false, example: "It is a paradox that quiet forests can feel so full of life.", exampleKo: "고요한 숲이 생명력으로 가득 차게 느껴지는 것은 흥미로운 역설이다." },
+      { id: 29, word: "tenacious", pos: "adj", meaning: "끈질긴, 굴하지 않는", core: false, example: "The tenacious climber reached the summit before sunset.", exampleKo: "끈질긴 등반가는 해가 지기 전에 정상에 올랐다." },
+      { id: 30, word: "visualize", pos: "verb", meaning: "상상하다, 마음속에 그리하다", core: true, example: "He tried to visualize a safe landing spot on the lake.", exampleKo: "그는 호수 위의 안전한 착륙 지점을 마음속에 그려 보려 했다." }
     ];
 
     // =========================================================================
-    // 2. Emma 전용 50가지 중복 없는 칭찬 메시지 풀
+    // 2. Emma 전용 50가지 칭찬 메시지 & 50가지 응원 메시지 풀
     // =========================================================================
     const EMMA_PRAISES = [
       { en: "You are a genius, Emma!", ko: "Emma, 넌 정말 천재야!" },
@@ -817,6 +752,59 @@
       { en: "So proud of you, Emma!", ko: "Emma가 정말 자랑스러워!" },
       { en: "Masterclass performance, Emma!", ko: "명품 실력이야, Emma!" },
       { en: "Unbelievable talent, Emma!", ko: "믿기지 않을 만큼 뛰어난 재능이야, Emma!" }
+    ];
+
+    const EMMA_ENCOURAGEMENTS = [
+      { en: "Good try, Emma! You've got this!", ko: "좋은 시도야, Emma! 넌 분명 해낼 수 있어!" },
+      { en: "Almost there, Emma! Keep going!", ko: "거의 다 왔어, Emma! 계속 해보자!" },
+      { en: "Every try makes you stronger, Emma!", ko: "시도할 때마다 Emma는 더 단단해지고 있어!" },
+      { en: "Don't worry, Emma! Next one is yours!", ko: "걱정 마, Emma! 다음 문제는 Emma의 것이야!" },
+      { en: "You're learning so fast, Emma!", ko: "Emma는 정말 빠르게 배우고 있어!" },
+      { en: "Shake it off, Emma! Great effort!", ko: "툭 털고 일어나자, Emma! 정말 멋진 노력이었어!" },
+      { en: "Mistakes help us grow, Emma!", ko: "실수는 우리가 자라는 발판이야, Emma!" },
+      { en: "Stay bright, Emma! You're doing great!", ko: "밝게 웃자, Emma! 지금도 아주 잘하고 있어!" },
+      { en: "One step closer, Emma!", ko: "정답에 한 걸음 더 가까워졌어, Emma!" },
+      { en: "Believe in yourself, Emma!", ko: "스스로를 믿어, Emma! 넌 정말 잘해!" },
+      { en: "Nice effort, Emma! Let's try again!", ko: "멋진 노력이야, Emma! 다시 한 번 해보자!" },
+      { en: "You're getting closer every time, Emma!", ko: "할수록 정답에 더 가까워지고 있어, Emma!" },
+      { en: "Keep smiling, Emma! You're awesome!", ko: "계속 웃자, Emma! 넌 정말 멋져!" },
+      { en: "That was a tough one, Emma!", ko: "조금 까다로운 문제였지, Emma! 괜찮아!" },
+      { en: "Your brain is warming up, Emma!", ko: "Emma의 두뇌가 한창 예열 중이야!" },
+      { en: "Never give up, Emma! I'm cheering for you!", ko: "포기하지 마, Emma! 언제나 응원하고 있어!" },
+      { en: "So close, Emma! Great spirit!", ko: "정말 아까웠어, Emma! 마음이 너무 멋지다!" },
+      { en: "You're building a super vocabulary, Emma!", ko: "Emma만의 멋진 어휘력이 차곡차곡 쌓이고 있어!" },
+      { en: "Deep breath, Emma! You've got plenty of smarts!", ko: "심호흡 한 번 하고 가자, Emma! 넌 똑똑하니까!" },
+      { en: "Learning is an adventure, Emma!", ko: "공부는 즐거운 모험이야, Emma! 계속 탐험하자!" },
+      { en: "I love your courage to try, Emma!", ko: "도전하는 Emma의 용기가 정말 예뻐!" },
+      { en: "You're doing wonderfully, Emma!", ko: "지금도 참 훌륭하게 잘하고 있어, Emma!" },
+      { en: "No problem at all, Emma! Keep it up!", ko: "전혀 문제없어, Emma! 이 기세 그대로 가자!" },
+      { en: "Bright minds keep trying, Emma!", ko: "빛나는 머리는 계속 도전하면서 자라나, Emma!" },
+      { en: "You'll remember it next time for sure, Emma!", ko: "이번에 봤으니 다음엔 꼭 기억할 거야, Emma!" },
+      { en: "Cheer up, superstar Emma!", ko: "기운 내자, 슈퍼스타 Emma!" },
+      { en: "Every word is a new friend, Emma!", ko: "새 단어 하나하나가 Emma의 새 친구가 될 거야!" },
+      { en: "You're working so hard, Emma!", ko: "열심히 하는 Emma의 모습이 정말 멋져!" },
+      { en: "Take your time, Emma! You're doing fine!", ko: "서두르지 않아도 괜찮아, Emma! 잘하고 있어!" },
+      { en: "That's how champions train, Emma!", ko: "챔피언들도 이렇게 연습하며 크는 거야, Emma!" },
+      { en: "A tiny slip, a big step forward, Emma!", ko: "작은 삐끗은 큰 전진을 위한 준비야, Emma!" },
+      { en: "You've got big dreams and big talent, Emma!", ko: "Emma에게는 큰 꿈과 멋진 재능이 있어!" },
+      { en: "Keep shining, Emma! You're on the right path!", ko: "계속 빛나자, Emma! 지금 잘 가고 있어!" },
+      { en: "Good eye, Emma! Let's catch the next one!", ko: "좋은 시도였어, Emma! 다음 단어 꼭 잡아보자!" },
+      { en: "You're making great progress, Emma!", ko: "날마다 쑥쑥 성장하고 있어, Emma!" },
+      { en: "Don't sweat it, Emma! You're smart!", ko: "신경 쓰지 마, Emma! 넌 충분히 똑똑해!" },
+      { en: "Way to stay positive, Emma!", ko: "긍정적인 마음가짐이 정말 최고야, Emma!" },
+      { en: "Each try lights up a new star, Emma!", ko: "도전할 때마다 Emma 안에 별이 하나씩 켜져!" },
+      { en: "You're so brave to answer, Emma!", ko: "용기 있게 골라본 것만으로도 정말 대단해, Emma!" },
+      { en: "Let's make the next one shine, Emma!", ko: "다음 문제에서 멋지게 빛나 보자, Emma!" },
+      { en: "You've got endless potential, Emma!", ko: "Emma의 가능성은 끝이 없어!" },
+      { en: "Smiling makes learning sweeter, Emma!", ko: "웃으면서 하면 공부가 더 즐거워질 거야, Emma!" },
+      { en: "You're already doing better than yesterday, Emma!", ko: "어제보다 이미 더 잘하고 있어, Emma!" },
+      { en: "Nice try, sweet Emma! Keep on rolling!", ko: "예쁜 시도였어, Emma! 계속 즐겁게 해보자!" },
+      { en: "Tough words only make Emma stronger!", ko: "어려운 단어를 만날수록 Emma는 더 강해져!" },
+      { en: "You're a wonderful learner, Emma!", ko: "Emma는 정말 사랑스럽고 멋진 학습자야!" },
+      { en: "Just keep going, Emma! Magic happens!", ko: "계속 나아가자, Emma! 곧 멋진 일이 생길 거야!" },
+      { en: "I believe in you completely, Emma!", ko: "나는 Emma를 진심으로 믿어!" },
+      { en: "Great heart, great mind, Emma!", ko: "따뜻한 마음과 멋진 두뇌를 가진 Emma, 최고야!" },
+      { en: "You're going to amaze yourself, Emma!", ko: "조만간 Emma 스스로도 놀랄 만큼 잘하게 될 거야!" }
     ];
 
     // =========================================================================
@@ -1062,7 +1050,8 @@ For each English word given, provide:
     let soundEnabled = true;
 
     let praiseQueue = [];
-    let speechRate = 1.0;
+    let encouragementQueue = [];
+    let speechRate = 0.85;
     let hideMeanings = false;
     let isPlayingAll = false;
     let playAllIndex = -1;
@@ -1120,24 +1109,42 @@ For each English word given, provide:
     }
 
     // =========================================================================
-    // 6. Web Audio 효과음 & Web Speech API 음성 합성
+    // 6. 부드러운 효과음 & 자연스러운 영어 음성 합성
     // =========================================================================
     let audioCtx = null;
     let preferredVoice = null;
 
+    function pickBestEnglishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (voices.length === 0) return null;
+
+      const priorityMatchers = [
+        v => /en[-_](US|GB)/i.test(v.lang) && /(Ava|Allison|Samantha|Nicky|Evan|Daniel|Serena|Oliver)/i.test(v.name) && /(Premium|Enhanced)/i.test(v.name),
+        v => v.lang === "en-US" && /(Ava|Allison|Samantha|Nicky|Evan)/i.test(v.name),
+        v => v.lang === "en-US" && /Google US English/i.test(v.name),
+        v => v.lang === "en-GB" && /(Daniel|Serena|Oliver|Google UK English)/i.test(v.name),
+        v => v.lang === "en-US" && !/compact|espeak|robot|eloquence/i.test(v.name),
+        v => /^en[-_]/i.test(v.lang)
+      ];
+
+      for (const matcher of priorityMatchers) {
+        const found = voices.find(matcher);
+        if (found) return found;
+      }
+      return voices[0];
+    }
+
     function initVoice() {
       if (!("speechSynthesis" in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      preferredVoice =
-        voices.find(v => v.lang === "en-US" && /Samantha|Ava|Allison|Google US English/i.test(v.name)) ||
-        voices.find(v => v.lang === "en-US") ||
-        voices.find(v => v.lang && v.lang.startsWith("en")) ||
-        null;
+      preferredVoice = pickBestEnglishVoice();
     }
 
     if ("speechSynthesis" in window) {
       initVoice();
-      window.speechSynthesis.onvoiceschanged = initVoice;
+      window.speechSynthesis.onvoiceschanged = () => {
+        preferredVoice = pickBestEnglishVoice();
+      };
     }
 
     function ensureAudioContext() {
@@ -1158,59 +1165,41 @@ For each English word given, provide:
         notes.forEach((freq, i) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now + i * 0.055);
-          gain.gain.setValueAtTime(0.15, now + i * 0.055);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.24);
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.06);
+          gain.gain.setValueAtTime(0.11, now + i * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.26);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.055);
-          osc.stop(now + i * 0.055 + 0.25);
+          osc.start(now + i * 0.06);
+          osc.stop(now + i * 0.06 + 0.27);
         });
       } catch (e) {}
     }
 
-    function playBoingSound() {
+    function playGentleCheerChime() {
       if (!soundEnabled) return;
       ensureAudioContext();
       if (!audioCtx) return;
       try {
         const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const lfo = audioCtx.createOscillator();
-        const lfoGain = audioCtx.createGain();
-        const outGain = audioCtx.createGain();
-
-        osc.type = "sine";
-        lfo.type = "sine";
-
-        osc.frequency.setValueAtTime(145, now);
-        osc.frequency.exponentialRampToValueAtTime(540, now + 0.13);
-        osc.frequency.exponentialRampToValueAtTime(230, now + 0.27);
-        osc.frequency.exponentialRampToValueAtTime(470, now + 0.42);
-        osc.frequency.exponentialRampToValueAtTime(300, now + 0.68);
-
-        lfo.frequency.setValueAtTime(19, now);
-        lfoGain.gain.setValueAtTime(42, now);
-        lfoGain.gain.exponentialRampToValueAtTime(5, now + 0.68);
-
-        outGain.gain.setValueAtTime(0.01, now);
-        outGain.gain.linearRampToValueAtTime(0.3, now + 0.04);
-        outGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
-
-        lfo.connect(lfoGain);
-        lfoGain.connect(osc.frequency);
-        osc.connect(outGain);
-        outGain.connect(audioCtx.destination);
-
-        lfo.start(now);
-        osc.start(now);
-        lfo.stop(now + 0.72);
-        osc.stop(now + 0.72);
+        const notes = [440, 554.37, 659.25];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          gain.gain.setValueAtTime(0.08, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.25);
+        });
       } catch (e) {}
     }
 
-    function speakEnglish(text, rate = 0.96, onDone = null) {
+    function speakEnglish(text, rate = null, onDone = null) {
       if (!text || !soundEnabled) {
         if (typeof onDone === "function") onDone();
         return;
@@ -1219,24 +1208,51 @@ For each English word given, provide:
         if (typeof onDone === "function") onDone();
         return;
       }
-      try {
-        window.speechSynthesis.cancel();
-        if (!preferredVoice) initVoice();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "en-US";
-        utter.rate = rate;
-        utter.pitch = 1.04;
-        if (preferredVoice) utter.voice = preferredVoice;
-        utter.onend = () => { if (typeof onDone === "function") onDone(); };
-        utter.onerror = () => { if (typeof onDone === "function") onDone(); };
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        if (typeof onDone === "function") onDone();
+
+      const trimmed = String(text).trim();
+      const wordCount = trimmed.split(/\s+/).length;
+      const effectiveRate = rate !== null ? rate : (wordCount <= 2 ? 0.84 : 0.94);
+
+      const runUtterance = () => {
+        try {
+          window.speechSynthesis.cancel();
+          if (!preferredVoice) preferredVoice = pickBestEnglishVoice();
+
+          const utter = new SpeechSynthesisUtterance(trimmed);
+          utter.lang = preferredVoice?.lang || "en-US";
+          utter.rate = effectiveRate;
+          utter.pitch = 1.0;
+          if (preferredVoice) utter.voice = preferredVoice;
+
+          let finished = false;
+          const finishOnce = () => {
+            if (finished) return;
+            finished = true;
+            if (typeof onDone === "function") onDone();
+          };
+
+          utter.onend = finishOnce;
+          utter.onerror = finishOnce;
+
+          window.speechSynthesis.speak(utter);
+
+          const estimatedMs = Math.max(1300, trimmed.length * 90);
+          setTimeout(finishOnce, estimatedMs);
+        } catch (e) {
+          if (typeof onDone === "function") onDone();
+        }
+      };
+
+      const currentVoices = window.speechSynthesis.getVoices();
+      if (!preferredVoice && (!currentVoices || currentVoices.length === 0)) {
+        setTimeout(runUtterance, 120);
+      } else {
+        runUtterance();
       }
     }
 
     // =========================================================================
-    // 7. 유틸리티 & 피드백 배너
+    // 7. 유틸리티 & 칭찬/응원 피드백 배너
     // =========================================================================
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -1272,8 +1288,15 @@ For each English word given, provide:
       return praiseQueue.pop();
     }
 
+    function getRandomEncouragement() {
+      if (encouragementQueue.length === 0) {
+        encouragementQueue = shuffleArray(EMMA_ENCOURAGEMENTS);
+      }
+      return encouragementQueue.pop();
+    }
+
     let feedbackTimer = null;
-    function showFeedbackBanner(isCorrect, customSub = "") {
+    function showFeedbackBanner(isCorrect, hintNote = "") {
       const wrap = document.getElementById("floatingFeedback");
       const box = document.getElementById("floatingFeedbackBox");
       const enEl = document.getElementById("floatingFeedbackEn");
@@ -1286,21 +1309,335 @@ For each English word given, provide:
       if (isCorrect) {
         const p = getRandomPraise();
         playSuccessChime();
-        speakEnglish(p.en, 1.04);
+        setTimeout(() => speakEnglish(p.en, 0.95), 110);
         box.className = "rounded-2xl px-4 py-3 shadow-2xl border-2 text-center bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 border-yellow-100 text-slate-900";
         enEl.textContent = `🌟 ${p.en}`;
         koEl.textContent = p.ko;
       } else {
-        playBoingSound();
-        box.className = "rounded-2xl px-4 py-3 shadow-2xl border-2 text-center bg-gradient-to-r from-rose-500 to-pink-600 border-rose-200 text-white";
-        enEl.textContent = "🤪 또이이잉!! 땡~!";
-        koEl.textContent = customSub || "다시 한 번 생각해 봐요, Emma!";
+        const cheer = getRandomEncouragement();
+        playGentleCheerChime();
+        setTimeout(() => speakEnglish(cheer.en, 0.93), 110);
+        box.className = "rounded-2xl px-4 py-3 shadow-2xl border-2 text-center bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-500 border-white/80 text-white";
+        enEl.textContent = `🌈 ${cheer.en}`;
+        koEl.textContent = hintNote ? `${cheer.ko} · (${hintNote})` : cheer.ko;
       }
 
       clearTimeout(feedbackTimer);
       feedbackTimer = setTimeout(() => {
         wrap.classList.add("hidden");
-      }, 1500);
+      }, 1750);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 2200);
+    }
+    // =========================================================================
+    // 5. 상태 관리, 로컬 저장소 & Firebase 실시간 연동
+    // =========================================================================
+    const STORAGE_SETS_KEY = "emma_vocab_sets_v6";
+    const STORAGE_DELETED_DEFAULTS_KEY = "emma_vocab_deleted_defaults_v6";
+    const FIREBASE_DB_URL = "https://family-68977-default-rtdb.firebaseio.com";
+    const FIREBASE_VOCAB_PATH = "/emma_vocab_studio_v6.json";
+    const EMBEDDED_SETS = null;
+
+    function getDefaultSets() {
+      return [
+        { id: "hatchet3_all", name: "HATCHET 3 (전체 30단어)", isDefault: true, words: HATCHET_3_WORDS },
+        { id: "hatchet3_core", name: "HATCHET 3 핵심 (15단어)", isDefault: true, words: HATCHET_3_WORDS.filter(w => w.core) }
+      ];
+    }
+
+    let sets = [];
+    let deletedDefaultIds = [];
+    let currentSetId = "hatchet3_all";
+    let currentDir = "en2ko";
+    let currentTab = "flashcard";
+    let soundEnabled = true;
+
+    let praiseQueue = [];
+    let encouragementQueue = [];
+    let speechRate = 0.85;
+    let hideMeanings = false;
+    let isPlayingAll = false;
+    let playAllIndex = -1;
+    let playAllTimer = null;
+
+    let activeWords = [];
+
+    // 플래시카드 상태
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcLocked = false;
+    let fcCardStates = [];
+
+    // 4지선다 상태
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizLocked = false;
+
+    // 짝맞추기 상태
+    let matchSelectedLeft = null;
+    let matchSelectedRight = null;
+    let matchMatchedCount = 0;
+    let matchRoundTotal = 4;
+
+    // 품사 퀴즈 상태
+    let posIndex = 0;
+    let posScore = 0;
+    let posLocked = false;
+
+    // 스펠링 상태
+    let spellIndex = 0;
+    let spellScore = 0;
+    let spellHintLevel = 0;
+    let spellLocked = false;
+
+    // 스토리 상태
+    let currentStoryText = "";
+    let showStoryKo = true;
+
+    let draftNewWords = [];
+    let pendingDeleteSetId = null;
+
+    // Firebase 동기화 상태
+    let lastFirebaseSnapshot = "";
+    let isPushingFirebase = false;
+
+    function setFirebaseSyncBadge(text) {
+      const el = document.getElementById("firebaseSyncBadge");
+      if (el) el.textContent = text;
+    }
+
+    function getSnapshotString() {
+      return JSON.stringify({ sets, deletedDefaultIds });
+    }
+
+    // =========================================================================
+    // 6. 부드러운 효과음 & 자연스러운 영어 음성 합성
+    // =========================================================================
+    let audioCtx = null;
+    let preferredVoice = null;
+
+    function pickBestEnglishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (voices.length === 0) return null;
+
+      const priorityMatchers = [
+        v => /en[-_](US|GB)/i.test(v.lang) && /(Ava|Allison|Samantha|Nicky|Evan|Daniel|Serena|Oliver)/i.test(v.name) && /(Premium|Enhanced)/i.test(v.name),
+        v => v.lang === "en-US" && /(Ava|Allison|Samantha|Nicky|Evan)/i.test(v.name),
+        v => v.lang === "en-US" && /Google US English/i.test(v.name),
+        v => v.lang === "en-GB" && /(Daniel|Serena|Oliver|Google UK English)/i.test(v.name),
+        v => v.lang === "en-US" && !/compact|espeak|robot|eloquence/i.test(v.name),
+        v => /^en[-_]/i.test(v.lang)
+      ];
+
+      for (const matcher of priorityMatchers) {
+        const found = voices.find(matcher);
+        if (found) return found;
+      }
+      return voices[0];
+    }
+
+    function initVoice() {
+      if (!("speechSynthesis" in window)) return;
+      preferredVoice = pickBestEnglishVoice();
+    }
+
+    if ("speechSynthesis" in window) {
+      initVoice();
+      window.speechSynthesis.onvoiceschanged = () => {
+        preferredVoice = pickBestEnglishVoice();
+      };
+    }
+
+    function ensureAudioContext() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx && !audioCtx) audioCtx = new Ctx();
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playSuccessChime() {
+      if (!soundEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.06);
+          gain.gain.setValueAtTime(0.11, now + i * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.26);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.06);
+          osc.stop(now + i * 0.06 + 0.27);
+        });
+      } catch (e) {}
+    }
+
+    function playGentleCheerChime() {
+      if (!soundEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const notes = [440, 554.37, 659.25];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          gain.gain.setValueAtTime(0.08, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.25);
+        });
+      } catch (e) {}
+    }
+
+    function speakEnglish(text, rate = null, onDone = null) {
+      if (!text || !soundEnabled) {
+        if (typeof onDone === "function") onDone();
+        return;
+      }
+      if (!("speechSynthesis" in window)) {
+        if (typeof onDone === "function") onDone();
+        return;
+      }
+
+      const trimmed = String(text).trim();
+      const wordCount = trimmed.split(/\s+/).length;
+      const effectiveRate = rate !== null ? rate : (wordCount <= 2 ? 0.84 : 0.94);
+
+      const runUtterance = () => {
+        try {
+          window.speechSynthesis.cancel();
+          if (!preferredVoice) preferredVoice = pickBestEnglishVoice();
+
+          const utter = new SpeechSynthesisUtterance(trimmed);
+          utter.lang = preferredVoice?.lang || "en-US";
+          utter.rate = effectiveRate;
+          utter.pitch = 1.0;
+          if (preferredVoice) utter.voice = preferredVoice;
+
+          let finished = false;
+          const finishOnce = () => {
+            if (finished) return;
+            finished = true;
+            if (typeof onDone === "function") onDone();
+          };
+
+          utter.onend = finishOnce;
+          utter.onerror = finishOnce;
+
+          window.speechSynthesis.speak(utter);
+
+          const estimatedMs = Math.max(1300, trimmed.length * 90);
+          setTimeout(finishOnce, estimatedMs);
+        } catch (e) {
+          if (typeof onDone === "function") onDone();
+        }
+      };
+
+      const currentVoices = window.speechSynthesis.getVoices();
+      if (!preferredVoice && (!currentVoices || currentVoices.length === 0)) {
+        setTimeout(runUtterance, 120);
+      } else {
+        runUtterance();
+      }
+    }
+
+    // =========================================================================
+    // 7. 유틸리티 & 칭찬/응원 피드백 배너
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizePosCode(pos) {
+      const p = String(pos || "noun").toLowerCase().trim();
+      if (p === "n" || p === "noun") return "n";
+      if (p === "v" || p === "verb") return "v";
+      if (p === "adj" || p === "adjective") return "adj";
+      if (p === "adv" || p === "adverb") return "adv";
+      return "phrase";
+    }
+
+    function getRandomPraise() {
+      if (praiseQueue.length === 0) {
+        praiseQueue = shuffleArray(EMMA_PRAISES);
+      }
+      return praiseQueue.pop();
+    }
+
+    function getRandomEncouragement() {
+      if (encouragementQueue.length === 0) {
+        encouragementQueue = shuffleArray(EMMA_ENCOURAGEMENTS);
+      }
+      return encouragementQueue.pop();
+    }
+
+    let feedbackTimer = null;
+    function showFeedbackBanner(isCorrect, hintNote = "") {
+      const wrap = document.getElementById("floatingFeedback");
+      const box = document.getElementById("floatingFeedbackBox");
+      const enEl = document.getElementById("floatingFeedbackEn");
+      const koEl = document.getElementById("floatingFeedbackKo");
+
+      wrap.classList.remove("hidden", "animate-pop-banner");
+      void wrap.offsetWidth;
+      wrap.classList.add("animate-pop-banner");
+
+      if (isCorrect) {
+        const p = getRandomPraise();
+        playSuccessChime();
+        setTimeout(() => speakEnglish(p.en, 0.95), 110);
+        box.className = "rounded-2xl px-4 py-3 shadow-2xl border-2 text-center bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 border-yellow-100 text-slate-900";
+        enEl.textContent = `🌟 ${p.en}`;
+        koEl.textContent = p.ko;
+      } else {
+        const cheer = getRandomEncouragement();
+        playGentleCheerChime();
+        setTimeout(() => speakEnglish(cheer.en, 0.93), 110);
+        box.className = "rounded-2xl px-4 py-3 shadow-2xl border-2 text-center bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-500 border-white/80 text-white";
+        enEl.textContent = `🌈 ${cheer.en}`;
+        koEl.textContent = hintNote ? `${cheer.ko} · (${hintNote})` : cheer.ko;
+      }
+
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => {
+        wrap.classList.add("hidden");
+      }, 1750);
     }
 
     let toastTimer = null;
@@ -1615,7 +1952,7 @@ For each English word given, provide:
     // =========================================================================
     // 10. 🃏 플래시카드
     // =========================================================================
-    function applyFlashcardColorState(status, shake = false) {
+    function applyFlashcardColorState(status, pulse = false) {
       const frontFace = document.getElementById("fcFrontFace");
       const backFace = document.getElementById("fcBackFace");
       const frontBadge = document.getElementById("fcFrontBadge");
@@ -1633,7 +1970,7 @@ For each English word given, provide:
       const backExampleKo = document.getElementById("fcBackExampleKo");
       const swipeArea = document.getElementById("fcSwipeArea");
 
-      swipeArea.classList.remove("animate-boing");
+      swipeArea.classList.remove("animate-soft-pulse");
 
       if (status === "known") {
         frontFace.className = "fc-face fc-front-correct shadow-lg p-5 flex flex-col justify-between";
@@ -1656,25 +1993,25 @@ For each English word given, provide:
       } else if (status === "unknown") {
         frontFace.className = "fc-face fc-front-wrong shadow-lg p-5 flex flex-col justify-between";
         backFace.className = "fc-face fc-back fc-back-wrong shadow-lg p-5 flex flex-col justify-between";
-        frontBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-rose-600 text-white";
+        frontBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-amber-600 text-white";
         backBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-white/25 text-white";
-        frontStatus.textContent = "❌ 헷갈려요!";
-        frontStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-rose-600 border border-rose-300";
-        backStatus.textContent = "❌ 헷갈려요!";
-        backStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-rose-600";
-        frontSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white text-rose-600 border border-rose-300 cursor-pointer";
+        frontStatus.textContent = "💪 다시 볼래요!";
+        frontStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-amber-700 border border-amber-300";
+        backStatus.textContent = "💪 다시 볼래요!";
+        backStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-amber-700";
+        frontSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white text-amber-700 border border-amber-300 cursor-pointer";
         backSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white/25 hover:bg-white/35 text-white cursor-pointer";
-        frontWord.className = "text-3xl sm:text-4xl font-black tracking-tight break-words text-rose-950";
-        frontHint.className = "text-xs font-semibold text-rose-700/80 mt-3";
+        frontWord.className = "text-3xl sm:text-4xl font-black tracking-tight break-words text-amber-950";
+        frontHint.className = "text-xs font-semibold text-amber-800/80 mt-3";
         backWordPos.className = "text-xs sm:text-sm font-bold text-white/90";
         backMeaning.className = "text-2xl sm:text-3xl font-black text-white mt-1.5 break-keep leading-snug";
         backExampleBox.className = "bg-white/20 backdrop-blur-xs border border-white/25 rounded-2xl p-3.5 text-left space-y-1";
         backExampleEn.className = "text-xs sm:text-sm font-bold text-white leading-snug";
         backExampleKo.className = "text-[11px] sm:text-xs font-medium text-white/90 leading-snug";
 
-        if (shake) {
+        if (pulse) {
           void swipeArea.offsetWidth;
-          swipeArea.classList.add("animate-boing");
+          swipeArea.classList.add("animate-soft-pulse");
         }
       } else {
         frontFace.className = "fc-face bg-white shadow-lg border border-slate-100 p-5 flex flex-col justify-between";
@@ -1717,7 +2054,7 @@ For each English word given, provide:
       const knownCount = fcCardStates.filter(s => s && s.status === "known").length;
       const unknownCount = fcCardStates.filter(s => s && s.status === "unknown").length;
       document.getElementById("fcKnownStat").textContent = `⭕ ${knownCount}`;
-      document.getElementById("fcUnknownStat").textContent = `❌ ${unknownCount}`;
+      document.getElementById("fcUnknownStat").textContent = `💪 ${unknownCount}`;
 
       document.getElementById("fcPrevBtn").disabled = fcIndex <= 0;
       document.getElementById("fcNextNavBtn").disabled = fcIndex >= activeWords.length - 1;
@@ -1770,14 +2107,14 @@ For each English word given, provide:
       const knownCount = fcCardStates.filter(s => s && s.status === "known").length;
       const unknownCount = fcCardStates.filter(s => s && s.status === "unknown").length;
       document.getElementById("fcKnownStat").textContent = `⭕ ${knownCount}`;
-      document.getElementById("fcUnknownStat").textContent = `❌ ${unknownCount}`;
+      document.getElementById("fcUnknownStat").textContent = `💪 ${unknownCount}`;
 
       applyFlashcardColorState(st.status, !isKnown);
 
       if (isKnown) {
         showFeedbackBanner(true);
       } else {
-        showFeedbackBanner(false, `${item.word} = ${item.meaning}`);
+        showFeedbackBanner(false, `${item.word}: ${item.meaning}`);
       }
 
       setTimeout(() => {
@@ -1788,7 +2125,7 @@ For each English word given, provide:
         } else {
           showResultScreen(knownCount, activeWords.length);
         }
-      }, isKnown ? 650 : 760);
+      }, isKnown ? 750 : 1050);
     }
 
     // =========================================================================
@@ -1852,7 +2189,7 @@ For each English word given, provide:
       container.querySelectorAll(".speak-ex-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           stopPlayAll(false);
-          speakEnglish(btn.dataset.example, speechRate);
+          speakEnglish(btn.dataset.example, Math.min(1.0, speechRate + 0.08));
         });
       });
 
@@ -1942,7 +2279,7 @@ For each English word given, provide:
         document.getElementById("quizPromptText").textContent = item.word;
         document.getElementById("quizPromptSub").textContent = "알맞은 한글 뜻을 고르세요";
         speakBtn.classList.remove("hidden");
-        speakBtn.onclick = () => speakEnglish(item.word, 0.94);
+        speakBtn.onclick = () => speakEnglish(item.word, 0.84);
       } else {
         document.getElementById("quizPromptText").textContent = item.meaning;
         document.getElementById("quizPromptSub").textContent = "알맞은 영어 단어를 고르세요";
@@ -1977,8 +2314,7 @@ For each English word given, provide:
           } else {
             quizStreak = 0;
             btn.classList.remove("bg-white", "border-slate-100");
-            btn.classList.add("bg-rose-500", "border-rose-500", "text-white", "animate-boing");
-            btn.querySelector("span:last-child").classList.add("text-white");
+            btn.classList.add("bg-amber-100", "border-amber-400", "text-amber-900", "animate-soft-pulse");
             grid.querySelectorAll(".quiz-choice").forEach(other => {
               if (other.dataset.word === item.word) {
                 other.classList.remove("bg-white", "border-slate-100");
@@ -1992,7 +2328,7 @@ For each English word given, provide:
             quizIndex++;
             if (quizIndex < activeWords.length) renderQuizQuestion();
             else showResultScreen(quizScore, activeWords.length);
-          }, 1250);
+          }, 1450);
         });
       });
     }
@@ -2028,7 +2364,7 @@ For each English word given, provide:
       leftCol.querySelectorAll(".match-left").forEach(btn => {
         btn.addEventListener("click", () => {
           if (btn.disabled) return;
-          speakEnglish(btn.dataset.word, 0.96);
+          speakEnglish(btn.dataset.word, 0.85);
           leftCol.querySelectorAll(".match-left").forEach(b => {
             if (!b.disabled) b.className = "match-left btn-3d w-full bg-white border-2 border-purple-100 rounded-2xl p-3.5 text-center font-black text-sm text-slate-800 min-h-[62px] break-words shadow-xs cursor-pointer";
           });
@@ -2067,12 +2403,12 @@ For each English word given, provide:
         showFeedbackBanner(true);
 
         if (matchMatchedCount >= matchRoundTotal) {
-          setTimeout(() => setupMatchBoard(), 1100);
+          setTimeout(() => setupMatchBoard(), 1250);
         }
       } else {
-        lBtn.classList.add("bg-rose-500", "border-rose-500", "text-white", "animate-boing");
-        rBtn.classList.add("bg-rose-500", "border-rose-500", "text-white", "animate-boing");
-        showFeedbackBanner(false, "짝이 맞지 않아요!");
+        lBtn.classList.add("bg-amber-100", "border-amber-400", "text-amber-900", "animate-soft-pulse");
+        rBtn.classList.add("bg-amber-100", "border-amber-400", "text-amber-900", "animate-soft-pulse");
+        showFeedbackBanner(false, "다른 짝을 찾아볼까요?");
 
         setTimeout(() => {
           if (!lBtn.disabled) {
@@ -2081,7 +2417,7 @@ For each English word given, provide:
           if (!rBtn.disabled) {
             rBtn.className = "match-right btn-3d w-full bg-white border-2 border-pink-100 rounded-2xl p-3.5 text-center font-extrabold text-xs sm:text-sm text-slate-700 min-h-[62px] break-keep shadow-xs cursor-pointer";
           }
-        }, 550);
+        }, 700);
       }
     }
 
@@ -2095,10 +2431,10 @@ For each English word given, provide:
       document.getElementById("posProgress").textContent = `품사 ${posIndex + 1} / ${activeWords.length}`;
       document.getElementById("posScore").textContent = `정답 ${posScore}개`;
       document.getElementById("posWordText").textContent = item.word;
-      document.getElementById("posSpeakBtn").onclick = () => speakEnglish(item.word, 0.94);
+      document.getElementById("posSpeakBtn").onclick = () => speakEnglish(item.word, 0.84);
 
       document.querySelectorAll(".pos-choice-btn").forEach(btn => {
-        btn.classList.remove("bg-emerald-100", "border-emerald-500", "bg-rose-100", "border-rose-500", "animate-boing");
+        btn.classList.remove("bg-emerald-100", "border-emerald-500", "bg-amber-100", "border-amber-400", "animate-soft-pulse");
         btn.classList.add("bg-white", "border-slate-200");
       });
     }
@@ -2127,14 +2463,14 @@ For each English word given, provide:
       document.getElementById("spellScore").textContent = `정답 ${spellScore}개`;
       document.getElementById("spellPosBadge").textContent = item.pos;
       document.getElementById("spellMeaningText").textContent = item.meaning;
-      document.getElementById("spellSpeakBtn").onclick = () => speakEnglish(item.word, 0.9);
+      document.getElementById("spellSpeakBtn").onclick = () => speakEnglish(item.word, 0.82);
 
       const cleanLen = item.word.replace(/\s+/g, "").length;
       document.getElementById("spellHintMask").textContent = `${buildSpellMask(item.word, 0)} (${cleanLen}글자)`;
 
       const input = document.getElementById("spellInput");
       input.value = "";
-      input.classList.remove("border-emerald-500", "bg-emerald-50", "border-rose-500", "bg-rose-50");
+      input.classList.remove("border-emerald-500", "bg-emerald-50", "border-amber-400", "bg-amber-50");
     }
 
     // =========================================================================
@@ -2204,7 +2540,7 @@ For each English word given, provide:
 
       bodyEl.innerHTML = highlightedHtml;
       bodyEl.querySelectorAll(".story-word-chip").forEach(btn => {
-        btn.addEventListener("click", () => speakEnglish(btn.dataset.speak, 0.92));
+        btn.addEventListener("click", () => speakEnglish(btn.dataset.speak, 0.84));
       });
     }
 
@@ -2670,7 +3006,7 @@ For each English word given, provide:
       });
       document.getElementById("fcFrontSpeakBtn").addEventListener("click", e => {
         e.stopPropagation();
-        if (activeWords[fcIndex]) speakEnglish(activeWords[fcIndex].word, 0.94);
+        if (activeWords[fcIndex]) speakEnglish(activeWords[fcIndex].word, 0.84);
       });
       document.getElementById("fcBackSpeakExBtn").addEventListener("click", e => {
         e.stopPropagation();
@@ -2685,14 +3021,14 @@ For each English word given, provide:
       });
 
       document.getElementById("speedToggleBtn").addEventListener("click", e => {
-        if (speechRate === 1.0) {
-          speechRate = 0.7;
-          e.currentTarget.textContent = "🐢 0.7x";
-          showToast("발음 속도: 0.7x 천천히");
+        if (speechRate === 0.85) {
+          speechRate = 0.72;
+          e.currentTarget.textContent = "🐢 0.72x";
+          showToast("발음 속도: 0.72x 아주 천천히");
         } else {
-          speechRate = 1.0;
-          e.currentTarget.textContent = "🐢 1.0x";
-          showToast("발음 속도: 1.0x 보통");
+          speechRate = 0.85;
+          e.currentTarget.textContent = "🐢 0.85x";
+          showToast("발음 속도: 0.85x 부드럽게");
         }
       });
 
@@ -2720,21 +3056,21 @@ For each English word given, provide:
             showFeedbackBanner(true);
           } else {
             btn.classList.remove("bg-white", "border-slate-200");
-            btn.classList.add("bg-rose-100", "border-rose-500", "animate-boing");
+            btn.classList.add("bg-amber-100", "border-amber-400", "animate-soft-pulse");
             document.querySelectorAll(".pos-choice-btn").forEach(other => {
               if (normalizePosCode(other.dataset.pos) === answer) {
                 other.classList.remove("bg-white", "border-slate-200");
                 other.classList.add("bg-emerald-100", "border-emerald-500");
               }
             });
-            showFeedbackBanner(false, `정답 품사: ${posKoMap[answer] || answer} (${item.meaning})`);
+            showFeedbackBanner(false, `정답 품사: ${posKoMap[answer] || answer}`);
           }
 
           setTimeout(() => {
             posIndex++;
             if (posIndex < activeWords.length) renderPosQuestion();
             else showResultScreen(posScore, activeWords.length);
-          }, 1250);
+          }, 1450);
         });
       });
 
@@ -2744,7 +3080,7 @@ For each English word given, provide:
         spellHintLevel++;
         const cleanLen = item.word.replace(/\s+/g, "").length;
         document.getElementById("spellHintMask").textContent = `${buildSpellMask(item.word, spellHintLevel)} (${cleanLen}글자)`;
-        speakEnglish(item.word, 0.88);
+        speakEnglish(item.word, 0.82);
       });
 
       document.getElementById("spellForm").addEventListener("submit", e => {
@@ -2766,19 +3102,19 @@ For each English word given, provide:
           input.classList.add("border-emerald-500", "bg-emerald-50");
           showFeedbackBanner(true);
         } else {
-          input.classList.add("border-rose-500", "bg-rose-50");
+          input.classList.add("border-amber-400", "bg-amber-50");
           const cardBox = document.getElementById("spellCardBox");
-          cardBox.classList.remove("animate-boing");
+          cardBox.classList.remove("animate-soft-pulse");
           void cardBox.offsetWidth;
-          cardBox.classList.add("animate-boing");
-          showFeedbackBanner(false, `정답 스펠링: ${item.word}`);
+          cardBox.classList.add("animate-soft-pulse");
+          showFeedbackBanner(false, `정답: ${item.word}`);
         }
 
         setTimeout(() => {
           spellIndex++;
           if (spellIndex < activeWords.length) renderSpellingQuestion();
           else showResultScreen(spellScore, activeWords.length);
-        }, 1350);
+        }, 1500);
       });
 
       document.getElementById("newStoryBtn").addEventListener("click", () => generateStory(getActiveSet().words));
