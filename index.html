@@ -172,9 +172,7 @@
     <!-- 상단 토스트 알림 -->
     <div id="toastBanner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-xl pointer-events-none whitespace-nowrap"></div>
 
-    <!-- ===================================================================== -->
     <!-- 상단 헤더 -->
-    <!-- ===================================================================== -->
     <header id="studioHeader" class="bg-studio-grad text-white px-4 pt-4 pb-5 rounded-b-[28px] shadow-md relative z-30">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -240,9 +238,7 @@
       </div>
     </header>
 
-    <!-- ===================================================================== -->
     <!-- 7개 학습 모드 탭 바 -->
-    <!-- ===================================================================== -->
     <nav id="modeTabBar" class="px-3 pt-3 pb-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
       <button data-tab="flashcard" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">🃏 플래시카드</button>
       <button data-tab="list" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">📋 전체 단어장</button>
@@ -263,9 +259,7 @@
       </div>
     </div>
 
-    <!-- ===================================================================== -->
     <!-- 메인 학습 영역 -->
-    <!-- ===================================================================== -->
     <main id="mainContent" class="flex-1 px-4 pt-2 flex flex-col">
 
       <!-- 빈 단어장 안내 화면 -->
@@ -549,9 +543,7 @@
     </main>
   </div>
 
-  <!-- ===================================================================== -->
   <!-- 삭제 확인 모달 -->
-  <!-- ===================================================================== -->
   <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-[360px] rounded-3xl p-5 shadow-2xl space-y-4 text-center">
       <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 text-2xl flex items-center justify-center mx-auto">🗑️</div>
@@ -571,9 +563,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
   <!-- 공유 모달 -->
-  <!-- ===================================================================== -->
   <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-[440px] rounded-t-[28px] sm:rounded-3xl p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -603,9 +593,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
   <!-- 단어 추가 및 단어장 관리 모달 -->
-  <!-- ===================================================================== -->
   <div id="addWordsModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-[440px] max-h-[90vh] rounded-t-[28px] sm:rounded-3xl p-5 shadow-2xl flex flex-col gap-3.5 overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1026,318 +1014,6 @@ For each English word given, provide:
       };
     }
 
-    // =========================================================================
-    // 5. 상태 관리, 로컬 저장소 & Firebase 실시간 연동
-    // =========================================================================
-    const STORAGE_SETS_KEY = "emma_vocab_sets_v6";
-    const STORAGE_DELETED_DEFAULTS_KEY = "emma_vocab_deleted_defaults_v6";
-    const FIREBASE_DB_URL = "https://family-68977-default-rtdb.firebaseio.com";
-    const FIREBASE_VOCAB_PATH = "/emma_vocab_studio_v6.json";
-    const EMBEDDED_SETS = null;
-
-    function getDefaultSets() {
-      return [
-        { id: "hatchet3_all", name: "HATCHET 3 (전체 30단어)", isDefault: true, words: HATCHET_3_WORDS },
-        { id: "hatchet3_core", name: "HATCHET 3 핵심 (15단어)", isDefault: true, words: HATCHET_3_WORDS.filter(w => w.core) }
-      ];
-    }
-
-    let sets = [];
-    let deletedDefaultIds = [];
-    let currentSetId = "hatchet3_all";
-    let currentDir = "en2ko";
-    let currentTab = "flashcard";
-    let soundEnabled = true;
-
-    let praiseQueue = [];
-    let encouragementQueue = [];
-    let speechRate = 0.85;
-    let hideMeanings = false;
-    let isPlayingAll = false;
-    let playAllIndex = -1;
-    let playAllTimer = null;
-
-    let activeWords = [];
-
-    // 플래시카드 상태
-    let fcIndex = 0;
-    let fcFlipped = false;
-    let fcLocked = false;
-    let fcCardStates = [];
-
-    // 4지선다 상태
-    let quizIndex = 0;
-    let quizScore = 0;
-    let quizStreak = 0;
-    let quizLocked = false;
-
-    // 짝맞추기 상태
-    let matchSelectedLeft = null;
-    let matchSelectedRight = null;
-    let matchMatchedCount = 0;
-    let matchRoundTotal = 4;
-
-    // 품사 퀴즈 상태
-    let posIndex = 0;
-    let posScore = 0;
-    let posLocked = false;
-
-    // 스펠링 상태
-    let spellIndex = 0;
-    let spellScore = 0;
-    let spellHintLevel = 0;
-    let spellLocked = false;
-
-    // 스토리 상태
-    let currentStoryText = "";
-    let showStoryKo = true;
-
-    let draftNewWords = [];
-    let pendingDeleteSetId = null;
-
-    // Firebase 동기화 상태
-    let lastFirebaseSnapshot = "";
-    let isPushingFirebase = false;
-
-    function setFirebaseSyncBadge(text) {
-      const el = document.getElementById("firebaseSyncBadge");
-      if (el) el.textContent = text;
-    }
-
-    function getSnapshotString() {
-      return JSON.stringify({ sets, deletedDefaultIds });
-    }
-
-    // =========================================================================
-    // 6. 부드러운 효과음 & 자연스러운 영어 음성 합성
-    // =========================================================================
-    let audioCtx = null;
-    let preferredVoice = null;
-
-    function pickBestEnglishVoice() {
-      if (!("speechSynthesis" in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (voices.length === 0) return null;
-
-      const priorityMatchers = [
-        v => /en[-_](US|GB)/i.test(v.lang) && /(Ava|Allison|Samantha|Nicky|Evan|Daniel|Serena|Oliver)/i.test(v.name) && /(Premium|Enhanced)/i.test(v.name),
-        v => v.lang === "en-US" && /(Ava|Allison|Samantha|Nicky|Evan)/i.test(v.name),
-        v => v.lang === "en-US" && /Google US English/i.test(v.name),
-        v => v.lang === "en-GB" && /(Daniel|Serena|Oliver|Google UK English)/i.test(v.name),
-        v => v.lang === "en-US" && !/compact|espeak|robot|eloquence/i.test(v.name),
-        v => /^en[-_]/i.test(v.lang)
-      ];
-
-      for (const matcher of priorityMatchers) {
-        const found = voices.find(matcher);
-        if (found) return found;
-      }
-      return voices[0];
-    }
-
-    function initVoice() {
-      if (!("speechSynthesis" in window)) return;
-      preferredVoice = pickBestEnglishVoice();
-    }
-
-    if ("speechSynthesis" in window) {
-      initVoice();
-      window.speechSynthesis.onvoiceschanged = () => {
-        preferredVoice = pickBestEnglishVoice();
-      };
-    }
-
-    function ensureAudioContext() {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx && !audioCtx) audioCtx = new Ctx();
-        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-      } catch (e) {}
-    }
-
-    function playSuccessChime() {
-      if (!soundEnabled) return;
-      ensureAudioContext();
-      if (!audioCtx) return;
-      try {
-        const now = audioCtx.currentTime;
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + i * 0.06);
-          gain.gain.setValueAtTime(0.11, now + i * 0.06);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.26);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.06);
-          osc.stop(now + i * 0.06 + 0.27);
-        });
-      } catch (e) {}
-    }
-
-    function playGentleCheerChime() {
-      if (!soundEnabled) return;
-      ensureAudioContext();
-      if (!audioCtx) return;
-      try {
-        const now = audioCtx.currentTime;
-        const notes = [440, 554.37, 659.25];
-        notes.forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + i * 0.07);
-          gain.gain.setValueAtTime(0.08, now + i * 0.07);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.24);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.07);
-          osc.stop(now + i * 0.07 + 0.25);
-        });
-      } catch (e) {}
-    }
-
-    function speakEnglish(text, rate = null, onDone = null) {
-      if (!text || !soundEnabled) {
-        if (typeof onDone === "function") onDone();
-        return;
-      }
-      if (!("speechSynthesis" in window)) {
-        if (typeof onDone === "function") onDone();
-        return;
-      }
-
-      const trimmed = String(text).trim();
-      const wordCount = trimmed.split(/\s+/).length;
-      const effectiveRate = rate !== null ? rate : (wordCount <= 2 ? 0.84 : 0.94);
-
-      const runUtterance = () => {
-        try {
-          window.speechSynthesis.cancel();
-          if (!preferredVoice) preferredVoice = pickBestEnglishVoice();
-
-          const utter = new SpeechSynthesisUtterance(trimmed);
-          utter.lang = preferredVoice?.lang || "en-US";
-          utter.rate = effectiveRate;
-          utter.pitch = 1.0;
-          if (preferredVoice) utter.voice = preferredVoice;
-
-          let finished = false;
-          const finishOnce = () => {
-            if (finished) return;
-            finished = true;
-            if (typeof onDone === "function") onDone();
-          };
-
-          utter.onend = finishOnce;
-          utter.onerror = finishOnce;
-
-          window.speechSynthesis.speak(utter);
-
-          const estimatedMs = Math.max(1300, trimmed.length * 90);
-          setTimeout(finishOnce, estimatedMs);
-        } catch (e) {
-          if (typeof onDone === "function") onDone();
-        }
-      };
-
-      const currentVoices = window.speechSynthesis.getVoices();
-      if (!preferredVoice && (!currentVoices || currentVoices.length === 0)) {
-        setTimeout(runUtterance, 120);
-      } else {
-        runUtterance();
-      }
-    }
-
-    // =========================================================================
-    // 7. 유틸리티 & 칭찬/응원 피드백 배너
-    // =========================================================================
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function normalizePosCode(pos) {
-      const p = String(pos || "noun").toLowerCase().trim();
-      if (p === "n" || p === "noun") return "n";
-      if (p === "v" || p === "verb") return "v";
-      if (p === "adj" || p === "adjective") return "adj";
-      if (p === "adv" || p === "adverb") return "adv";
-      return "phrase";
-    }
-
-    function getRandomPraise() {
-      if (praiseQueue.length === 0) {
-        praiseQueue = shuffleArray(EMMA_PRAISES);
-      }
-      return praiseQueue.pop();
-    }
-
-    function getRandomEncouragement() {
-      if (encouragementQueue.length === 0) {
-        encouragementQueue = shuffleArray(EMMA_ENCOURAGEMENTS);
-      }
-      return encouragementQueue.pop();
-    }
-
-    let feedbackTimer = null;
-    function showFeedbackBanner(isCorrect, hintNote = "") {
-      const wrap = document.getElementById("floatingFeedback");
-      const box = document.getElementById("floatingFeedbackBox");
-      const enEl = document.getElementById("floatingFeedbackEn");
-      const koEl = document.getElementById("floatingFeedbackKo");
-
-      wrap.classList.remove("hidden", "animate-pop-banner");
-      void wrap.offsetWidth;
-      wrap.classList.add("animate-pop-banner");
-
-      if (isCorrect) {
-        const p = getRandomPraise();
-        playSuccessChime();
-        setTimeout(() => speakEnglish(p.en, 0.95), 110);
-        box.className = "rounded-2xl px-4 py-3 shadow-2xl border-2 text-center bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 border-yellow-100 text-slate-900";
-        enEl.textContent = `🌟 ${p.en}`;
-        koEl.textContent = p.ko;
-      } else {
-        const cheer = getRandomEncouragement();
-        playGentleCheerChime();
-        setTimeout(() => speakEnglish(cheer.en, 0.93), 110);
-        box.className = "rounded-2xl px-4 py-3 shadow-2xl border-2 text-center bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-500 border-white/80 text-white";
-        enEl.textContent = `🌈 ${cheer.en}`;
-        koEl.textContent = hintNote ? `${cheer.ko} · (${hintNote})` : cheer.ko;
-      }
-
-      clearTimeout(feedbackTimer);
-      feedbackTimer = setTimeout(() => {
-        wrap.classList.add("hidden");
-      }, 1750);
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById("toastBanner");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.add("hidden");
-      }, 2200);
-    }
     // =========================================================================
     // 5. 상태 관리, 로컬 저장소 & Firebase 실시간 연동
     // =========================================================================
