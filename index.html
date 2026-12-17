@@ -265,7 +265,7 @@
     <!-- 중간에 바로 틀린 문제 다시 풀기 바 -->
     <div id="midWrongRetryBar" class="hidden px-4 pb-1.5">
       <button id="midWrongRetryBtn" type="button" class="btn-3d w-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-black text-xs py-2.5 px-3.5 rounded-2xl shadow-2xs flex items-center justify-between gap-2 cursor-pointer">
-        <span id="midWrongRetryText">🥺 틀린 문제만 바로 다시 풀기 (0개)</span>
+        <span id="midWrongRetryText">😢 틀린 문제만 바로 다시 풀기 (0개)</span>
         <span class="bg-amber-500 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-xl shrink-0">바로 풀기 ▶</span>
       </button>
     </div>
@@ -1674,9 +1674,9 @@ function speakEnglish(text, rate = null, onDone = null) {
         backFace.className = "fc-face fc-back fc-back-correct shadow-lg p-5 flex flex-col justify-between";
         frontBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-emerald-600 text-white";
         backBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-white/25 text-white";
-        frontStatus.textContent = "⭕ 외웠어요!";
+        frontStatus.textContent = "🐰 외웠어요!";
         frontStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-emerald-700 border border-emerald-300";
-        backStatus.textContent = "⭕ 외웠어요!";
+        backStatus.textContent = "🐰 외웠어요!";
         backStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-emerald-700";
         frontSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white text-emerald-700 border border-emerald-300 cursor-pointer";
         backSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white/25 hover:bg-white/35 text-white cursor-pointer";
@@ -1692,9 +1692,9 @@ function speakEnglish(text, rate = null, onDone = null) {
         backFace.className = "fc-face fc-back fc-back-wrong shadow-lg p-5 flex flex-col justify-between";
         frontBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-amber-600 text-white";
         backBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-white/25 text-white";
-        frontStatus.textContent = "💪 다시 볼래요!";
+        frontStatus.textContent = "😢 다시 볼래요!";
         frontStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-amber-700 border border-amber-300";
-        backStatus.textContent = "💪 다시 볼래요!";
+        backStatus.textContent = "😢 다시 볼래요!";
         backStatus.className = "text-xs font-black px-2.5 py-1 rounded-full bg-white text-amber-700";
         frontSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white text-amber-700 border border-amber-300 cursor-pointer";
         backSpeak.className = "btn-3d text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-white/25 hover:bg-white/35 text-white cursor-pointer";
@@ -1750,8 +1750,8 @@ function speakEnglish(text, rate = null, onDone = null) {
       document.getElementById("fcCounter").textContent = `카드 ${fcIndex + 1} / ${activeWords.length}`;
       const knownCount = fcCardStates.filter(s => s && s.status === "known").length;
       const unknownCount = fcCardStates.filter(s => s && s.status === "unknown").length;
-      document.getElementById("fcKnownStat").textContent = `⭕ ${knownCount}`;
-      document.getElementById("fcUnknownStat").textContent = `💪 ${unknownCount}`;
+      document.getElementById("fcKnownStat").textContent = `🐰 ${knownCount}`;
+      document.getElementById("fcUnknownStat").textContent = `😢 ${unknownCount}`;
 
       document.getElementById("fcPrevBtn").disabled = fcIndex <= 0;
       document.getElementById("fcNextNavBtn").disabled = fcIndex >= activeWords.length - 1;
@@ -1807,8 +1807,8 @@ function speakEnglish(text, rate = null, onDone = null) {
 
       const knownCount = fcCardStates.filter(s => s && s.status === "known").length;
       const unknownCount = fcCardStates.filter(s => s && s.status === "unknown").length;
-      document.getElementById("fcKnownStat").textContent = `⭕ ${knownCount}`;
-      document.getElementById("fcUnknownStat").textContent = `💪 ${unknownCount}`;
+      document.getElementById("fcKnownStat").textContent = `🐰 ${knownCount}`;
+      document.getElementById("fcUnknownStat").textContent = `😢 ${unknownCount}`;
 
       applyFlashcardColorState(st.status, !isKnown);
 
@@ -2451,7 +2451,7 @@ function speakEnglish(text, rate = null, onDone = null) {
 
       const canShow = wrongItemsPool.length > 0 && ["flashcard", "quiz", "pos", "spelling"].includes(currentTab);
       if (canShow) {
-        textEl.textContent = `🥺 틀린 문제만 바로 다시 풀기 (${wrongItemsPool.length}개)`;
+        textEl.textContent = `😢 틀린 문제만 바로 다시 풀기 (${wrongItemsPool.length}개)`;
         bar.classList.remove("hidden");
       } else {
         bar.classList.add("hidden");
