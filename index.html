@@ -165,10 +165,10 @@
   <div id="appShell" class="w-full max-w-[440px] min-h-screen bg-[#F6F7FB] flex flex-col relative pb-8 shadow-xl">
 
     <!-- 상단 플로팅 응원/칭찬 배너 -->
-    <div id="floatingFeedback" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] pointer-events-none">
-      <div id="floatingFeedbackBox" class="rounded-2xl px-4 py-3 shadow-2xl border-2 text-center">
-        <p id="floatingFeedbackEn" class="text-sm sm:text-base font-black tracking-tight"></p>
-        <p id="floatingFeedbackKo" class="text-xs font-bold mt-0.5 opacity-95"></p>
+<div id="floatingFeedback" class="hidden fixed top-3 left-4 right-4 mx-auto z-50 max-w-[400px] pointer-events-none">
+      <div id="floatingFeedbackBox" class="rounded-2xl px-4 py-3 shadow-2xl border-2 text-center break-words">
+        <p id="floatingFeedbackEn" class="text-sm sm:text-base font-black tracking-tight leading-snug break-words"></p>
+        <p id="floatingFeedbackKo" class="text-xs font-bold mt-0.5 opacity-95 leading-snug break-words"></p>
       </div>
     </div>
 
@@ -535,6 +535,9 @@
           <p id="resultSummaryText" class="text-sm font-bold text-purple-600"></p>
         </div>
         <div class="flex flex-col w-full gap-2.5 pt-2">
+          <button id="resultWrongRetryBtn" type="button" class="hidden btn-3d w-full bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-md cursor-pointer">
+            ❌ 틀린 문제만 다시 풀기
+          </button>
           <button id="resultRetryBtn" type="button" class="btn-3d w-full bg-studio-grad text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-md cursor-pointer">
             다시 도전하기 🔄
           </button>
@@ -1049,6 +1052,8 @@ For each English word given, provide:
     let playAllTimer = null;
 
     let activeWords = [];
+    let wrongItemsPool = [];
+    let isWrongRetryMode = false;
 
     // 플래시카드 상태
     let fcIndex = 0;
@@ -1577,7 +1582,11 @@ function speakEnglish(text, rate = null, onDone = null) {
         dirBar.classList.add("hidden");
       }
 
-      const words = [...activeSet.words];
+      const words = isWrongRetryMode && wrongItemsPool.length > 0
+        ? [...wrongItemsPool]
+        : [...activeSet.words];
+      isWrongRetryMode = false;
+      wrongItemsPool = [];
 
       if (tabName === "list") {
         document.getElementById("view-list").classList.remove("hidden");
@@ -1802,7 +1811,8 @@ function speakEnglish(text, rate = null, onDone = null) {
           fcIndex++;
           renderFlashcard("next");
         } else {
-          showResultScreen(knownCount, activeWords.length);
+          const missed = activeWords.filter((_, idx) => fcCardStates[idx]?.status === "unknown");
+          showResultScreen(knownCount, activeWords.length, missed);
         }
       }, isKnown ? 750 : 1050);
     }
@@ -1992,6 +2002,9 @@ function speakEnglish(text, rate = null, onDone = null) {
             showFeedbackBanner(true);
           } else {
             quizStreak = 0;
+            if (!wrongItemsPool.some(w => w.word === item.word)) {
+              wrongItemsPool.push(item);
+            }
             btn.classList.remove("bg-white", "border-slate-100");
             btn.classList.add("bg-amber-100", "border-amber-400", "text-amber-900", "animate-soft-pulse");
             grid.querySelectorAll(".quiz-choice").forEach(other => {
@@ -2417,9 +2430,21 @@ function speakEnglish(text, rate = null, onDone = null) {
     // =========================================================================
     // 18. 🏆 결과 화면 & 🔗 공유 HTML 생성
     // =========================================================================
-    function showResultScreen(score, total) {
+    function showResultScreen(score, total, missedList = null) {
+      const sourceMissed = Array.isArray(missedList) ? missedList : wrongItemsPool;
+      wrongItemsPool = [...sourceMissed];
+
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
       document.getElementById("view-result").classList.remove("hidden");
+
+      const wrongBtn = document.getElementById("resultWrongRetryBtn");
+      const canRetryWrong = wrongItemsPool.length > 0 && ["flashcard", "quiz", "pos", "spelling"].includes(currentTab);
+      if (canRetryWrong) {
+        wrongBtn.textContent = `❌ 틀린 문제만 다시 풀기 (${wrongItemsPool.length}개)`;
+        wrongBtn.classList.remove("hidden");
+      } else {
+        wrongBtn.classList.add("hidden");
+      }
 
       const pct = total > 0 ? Math.round((score / total) * 100) : 100;
       document.getElementById("resultTitle").textContent = pct >= 80 ? "Emma, 넌 정말 천재야!! 🏆" : "끝까지 완주했어, Emma! 💪";
@@ -2734,6 +2759,9 @@ function speakEnglish(text, rate = null, onDone = null) {
             btn.classList.add("bg-emerald-100", "border-emerald-500");
             showFeedbackBanner(true);
           } else {
+            if (!wrongItemsPool.some(w => w.word === item.word)) {
+              wrongItemsPool.push(item);
+            }
             btn.classList.remove("bg-white", "border-slate-200");
             btn.classList.add("bg-amber-100", "border-amber-400", "animate-soft-pulse");
             document.querySelectorAll(".pos-choice-btn").forEach(other => {
@@ -2781,6 +2809,9 @@ function speakEnglish(text, rate = null, onDone = null) {
           input.classList.add("border-emerald-500", "bg-emerald-50");
           showFeedbackBanner(true);
         } else {
+          if (!wrongItemsPool.some(w => w.word === item.word)) {
+            wrongItemsPool.push(item);
+          }
           input.classList.add("border-amber-400", "bg-amber-50");
           const cardBox = document.getElementById("spellCardBox");
           cardBox.classList.remove("animate-soft-pulse");
@@ -2985,6 +3016,12 @@ function speakEnglish(text, rate = null, onDone = null) {
         switchTab("flashcard");
       });
 
+      document.getElementById("resultWrongRetryBtn").addEventListener("click", () => {
+        if (wrongItemsPool.length === 0) return;
+        isWrongRetryMode = true;
+        const targetTab = ["flashcard", "quiz", "pos", "spelling"].includes(currentTab) ? currentTab : "quiz";
+        switchTab(targetTab);
+      });
       document.getElementById("resultRetryBtn").addEventListener("click", () => switchTab(currentTab));
       document.getElementById("resultGoFlashBtn").addEventListener("click", () => switchTab("flashcard"));
 
