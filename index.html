@@ -1385,26 +1385,35 @@ function speakEnglish(text, rate = null, onDone = null) {
       } catch (e) {}
     }
 
+    let lastFirebaseUpdatedAt = 0;
+
     async function pushVocabToFirebase() {
       writeLocalOnly();
       const snap = getSnapshotString();
+      const now = Date.now();
       isPushingFirebase = true;
       setFirebaseSyncBadge("☁️ 저장 중...");
+
       try {
         const res = await fetch(`${FIREBASE_DB_URL}${FIREBASE_VOCAB_PATH}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            updatedAt: Date.now(),
+            updatedAt: now,
             sets,
             deletedDefaultIds
           })
         });
-        if (!res.ok) throw new Error("Firebase write failed");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
         lastFirebaseSnapshot = snap;
+        lastFirebaseUpdatedAt = now;
         setFirebaseSyncBadge("☁️ 실시간 연동됨");
+        return true;
       } catch (e) {
         setFirebaseSyncBadge("⚠️ 기기 저장됨");
+        showToast("서버 동기화 지연 중 · 기기에는 저장됨");
+        return false;
       } finally {
         isPushingFirebase = false;
       }
@@ -1416,16 +1425,23 @@ function speakEnglish(text, rate = null, onDone = null) {
         const res = await fetch(`${FIREBASE_DB_URL}${FIREBASE_VOCAB_PATH}?t=${Date.now()}`, {
           cache: "no-store"
         });
-        if (!res.ok) throw new Error("Firebase read failed");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
         if (data && Array.isArray(data.sets)) {
           const remoteDeleted = Array.isArray(data.deletedDefaultIds) ? data.deletedDefaultIds : [];
+          const remoteUpdatedAt = Number(data.updatedAt || 0);
           const remoteSnap = JSON.stringify({ sets: data.sets, deletedDefaultIds: remoteDeleted });
-          if (remoteSnap !== lastFirebaseSnapshot) {
+
+          const isNewer = remoteUpdatedAt > lastFirebaseUpdatedAt ||
+            (remoteUpdatedAt === 0 && remoteSnap !== lastFirebaseSnapshot);
+
+          if (isNewer && remoteSnap !== getSnapshotString()) {
             lastFirebaseSnapshot = remoteSnap;
+            lastFirebaseUpdatedAt = remoteUpdatedAt;
             sets = data.sets;
             deletedDefaultIds = remoteDeleted;
+
             if (sets.length > 0 && !sets.some(s => s.id === currentSetId)) {
               currentSetId = sets[0].id;
             } else if (sets.length === 0) {
@@ -1435,7 +1451,19 @@ function speakEnglish(text, rate = null, onDone = null) {
             renderDeckSelectorUI();
             renderManageSetsList();
             populateSaveTargetSelect();
-            switchTab(currentTab);
+
+            if (currentTab === "list") {
+              renderWordListView();
+            } else if (currentTab === "story") {
+              const active = getActiveSet();
+              if (active?.words?.length) populateWritingDropdown(active.words);
+            }
+            showToast("새 단어장 내용이 동기화되었습니다 ☁️");
+          } else {
+            lastFirebaseSnapshot = remoteSnap;
+            if (remoteUpdatedAt > lastFirebaseUpdatedAt) {
+              lastFirebaseUpdatedAt = remoteUpdatedAt;
+            }
           }
           setFirebaseSyncBadge("☁️ 실시간 연동됨");
         } else if (isInitial) {
@@ -1447,7 +1475,7 @@ function speakEnglish(text, rate = null, onDone = null) {
     }
 
     function persistAllSets() {
-      pushVocabToFirebase();
+      return pushVocabToFirebase();
     }
 
     function getActiveSet() {
@@ -3035,7 +3063,8 @@ function speakEnglish(text, rate = null, onDone = null) {
           }
         }
 
-        persistAllSets();
+        await persistAllSets();
+        
         draftNewWords = [];
         document.getElementById("newSetNameInput").value = "";
         document.getElementById("pasteWordsArea").value = "";
